@@ -282,24 +282,20 @@ background:linear-gradient(90deg,rgba(174,0,255,.3),transparent);
 
 /* ANTI REVOKE PROFILE */
 
-.profile-link{
-display:block;
-color:inherit;
-text-decoration:none;
-}
-
-.card{
+.profile-card{
 position:relative;
 overflow:hidden;
+padding:20px;
 border:1px solid rgba(255,255,255,.08);
 border-radius:22px;
 background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
 box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 15px 50px rgba(0,0,0,.18);
 backdrop-filter:blur(18px);
 -webkit-backdrop-filter:blur(18px);
+transition:.25s ease;
 }
 
-.card::before{
+.profile-card::before{
 content:"";
 position:absolute;
 inset:0;
@@ -307,12 +303,9 @@ pointer-events:none;
 background:radial-gradient(circle at 10% 0%,rgba(174,0,255,.13),transparent 35%);
 }
 
-.profile-card{
-padding:20px;
-transition:.25s ease;
-}
-
 .profile-row{
+position:relative;
+z-index:1;
 display:flex;
 align-items:center;
 gap:15px;
@@ -334,6 +327,7 @@ box-shadow:0 0 25px rgba(174,0,255,.12);
 
 .profile-info{
 min-width:0;
+flex:1;
 }
 
 .profile-info h3{
@@ -347,14 +341,29 @@ color:rgba(255,255,255,.42);
 font-size:12px;
 }
 
-.profile-arrow{
-margin-left:auto;
-color:rgba(255,255,255,.3);
-font-size:26px;
+.apply-button{
+flex:0 0 auto;
+display:flex;
+align-items:center;
+justify-content:center;
+min-width:82px;
+min-height:38px;
+padding:0 13px;
+border-radius:12px;
+color:#9bffb5;
+background:linear-gradient(135deg,rgba(0,255,120,.16),rgba(0,200,255,.08));
+border:1px solid rgba(0,255,130,.55);
+box-shadow:0 0 18px rgba(0,255,130,.12);
+text-decoration:none;
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+transition:.2s ease;
 }
 
-.profile-link:active .profile-card{
-transform:scale(.985);
+.apply-button:active{
+transform:scale(.94);
+background:rgba(0,255,130,.22);
 }
 
 /* ULTRA APPS MAIN BOX */
@@ -590,6 +599,12 @@ padding:0 7px;
 font-size:9px;
 }
 
+.apply-button{
+min-width:72px;
+padding:0 9px;
+font-size:10px;
+}
+
 }
 
 @media(max-width:350px){
@@ -667,8 +682,6 @@ SYSTEM ONLINE
 Configuration Profile
 </div>
 
-<a href="ULTRA_iOS_AntiRevoke.mobileconfig" class="profile-link">
-
 <div class="card profile-card">
 
 <div class="profile-row">
@@ -682,15 +695,16 @@ Configuration Profile
 <p>Install Configuration Profile</p>
 </div>
 
-<div class="profile-arrow">
-›
-</div>
-
-</div>
-
-</div>
-
+<a
+href="ULTRA_iOS_AntiRevoke.mobileconfig"
+class="apply-button"
+>
+APPLY
 </a>
+
+</div>
+
+</div>
 
 </section>
 
