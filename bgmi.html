@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
 
-<title>ULTRA iOS INJ v1</title>
+<title>BGMI</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -73,13 +73,7 @@ background-image:
 linear-gradient(rgba(174,0,255,.12) 1px,transparent 1px),
 linear-gradient(90deg,rgba(174,0,255,.12) 1px,transparent 1px);
 background-size:45px 45px;
-mask-image:linear-gradient(
-to bottom,
-transparent,
-black 15%,
-black 80%,
-transparent
-);
+mask-image:linear-gradient(to bottom,transparent,black 15%,black 80%,transparent);
 }
 
 .scanline{
@@ -90,16 +84,8 @@ top:-20%;
 height:1px;
 z-index:1;
 pointer-events:none;
-background:linear-gradient(
-90deg,
-transparent,
-rgba(157,0,255,.8),
-rgba(0,217,255,.8),
-transparent
-);
-box-shadow:
-0 0 15px rgba(157,0,255,.7),
-0 0 25px rgba(0,217,255,.5);
+background:linear-gradient(90deg,transparent,rgba(157,0,255,.8),rgba(0,217,255,.8),transparent);
+box-shadow:0 0 15px rgba(157,0,255,.7),0 0 25px rgba(0,217,255,.5);
 animation:scan 7s linear infinite;
 }
 
@@ -141,9 +127,7 @@ backdrop-filter:blur(12px);
 transition:.2s ease;
 }
 
-.back:active{
-transform:scale(.96);
-}
+.back:active{transform:scale(.96)}
 
 .hero{
 text-align:center;
@@ -173,12 +157,7 @@ font-size:clamp(30px,8vw,48px);
 line-height:1;
 font-weight:900;
 letter-spacing:-1.8px;
-background:linear-gradient(
-100deg,
-#fff 10%,
-#c358ff 52%,
-#00d9ff 90%
-);
+background:linear-gradient(100deg,#fff 10%,#c358ff 52%,#00d9ff 90%);
 -webkit-background-clip:text;
 background-clip:text;
 color:transparent;
@@ -222,15 +201,8 @@ overflow:hidden;
 padding:20px;
 border:1px solid rgba(255,255,255,.08);
 border-radius:25px;
-background:
-linear-gradient(
-145deg,
-rgba(255,255,255,.055),
-rgba(255,255,255,.015)
-);
-box-shadow:
-inset 0 1px 0 rgba(255,255,255,.04),
-0 20px 60px rgba(0,0,0,.22);
+background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 20px 60px rgba(0,0,0,.22);
 backdrop-filter:blur(20px);
 -webkit-backdrop-filter:blur(20px);
 }
@@ -261,15 +233,8 @@ color:#fff;
 text-decoration:none;
 border-radius:17px;
 border:1px solid rgba(199,105,255,.38);
-background:
-linear-gradient(
-135deg,
-rgba(147,0,255,.42),
-rgba(0,170,255,.18)
-);
-box-shadow:
-0 0 25px rgba(150,0,255,.16),
-inset 0 1px 0 rgba(255,255,255,.12);
+background:linear-gradient(135deg,rgba(147,0,255,.42),rgba(0,170,255,.18));
+box-shadow:0 0 25px rgba(150,0,255,.16),inset 0 1px 0 rgba(255,255,255,.12);
 font-size:14px;
 font-weight:850;
 letter-spacing:.7px;
@@ -283,12 +248,7 @@ top:0;
 left:-100%;
 width:70%;
 height:100%;
-background:linear-gradient(
-90deg,
-transparent,
-rgba(255,255,255,.16),
-transparent
-);
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);
 transform:skewX(-20deg);
 animation:shine 3.2s ease-in-out infinite;
 }
@@ -298,9 +258,7 @@ animation:shine 3.2s ease-in-out infinite;
 65%,100%{left:150%}
 }
 
-.install-btn:active{
-transform:scale(.975);
-}
+.install-btn:active{transform:scale(.975)}
 
 .install-icon{
 margin-right:9px;
@@ -324,9 +282,7 @@ font-weight:750;
 transition:.2s ease;
 }
 
-.download-btn:active{
-transform:scale(.975);
-}
+.download-btn:active{transform:scale(.975)}
 
 .info{
 margin-top:20px;
@@ -364,27 +320,18 @@ font-weight:700;
 letter-spacing:1.7px;
 }
 
-@media (max-width:500px){
-
+@media(max-width:500px){
 .container{
 width:min(92%,620px);
 padding-top:20px;
 }
-
-.hero{
-padding-top:38px;
-}
-
+.hero{padding-top:38px}
 .app-icon-large{
 width:100px;
 height:100px;
 border-radius:25px;
 }
-
-.hero h1{
-font-size:34px;
-}
-
+.hero h1{font-size:34px}
 }
 </style>
 </head>
@@ -412,16 +359,14 @@ font-size:34px;
 <img
 id="appIcon"
 class="app-icon-large"
-src="ultra-v1.png"
-alt="ULTRA iOS INJ v1"
+src="bgmi-icon.png"
+alt="BGMI"
 >
 
-<h1 id="appTitle">
-ULTRA iOS INJ v1
-</h1>
+<h1 id="appTitle">BGMI</h1>
 
 <p id="appSubtitle" class="hero-subtitle">
-ULTRA-iOS
+BATTLEGROUNDS MOBILE INDIA
 </p>
 
 <div class="status">
@@ -433,11 +378,7 @@ READY TO INSTALL
 
 <section class="main-card">
 
-<a
-id="installBtn"
-class="install-btn"
-href="#"
->
+<a id="installBtn" class="install-btn" href="#">
 <span class="install-icon">↓</span>
 DIRECT OTA INSTALL
 </a>
@@ -454,7 +395,7 @@ DOWNLOAD IPA PACKAGE
 
 <div class="info-row">
 <span class="info-label">Version</span>
-<span class="info-value">ULTRA iOS</span>
+<span class="info-value" id="appVersion">BGMI</span>
 </div>
 
 <div class="info-row">
@@ -477,7 +418,7 @@ DOWNLOAD IPA PACKAGE
 </section>
 
 <div class="footer">
-ULTRA-iOS • SECURE INSTALLATION HUB
+BGMI • ULTRA-iOS INSTALLATION HUB
 </div>
 
 </main>
@@ -485,113 +426,96 @@ ULTRA-iOS • SECURE INSTALLATION HUB
 <script>
 
 const regions = {
-    india: {
-        title: "ULTRA iOS INJ v1",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v1.png",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
-    },
-    vietnam: {
-        title: "ULTRA iOS INJ v2",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v2.png",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
-    },
-    korea: {
-        title: "ULTRA iOS INJ v3",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v3.png",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
-    },
-    taiwan: {
-        title: "ULTRA iOS INJ v4",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v4.png",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
-    },
-    global: {
-        title: "ULTRA iOS INJ v5",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v5.png",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
-    }
+
+india: {
+title: "BGMI",
+version: "BGMI",
+subtitle: "BATTLEGROUNDS MOBILE INDIA",
+icon: "bgmi-icon.png",
+ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
+},
+
+vietnam: {
+title: "ULTRA iOS INJ v2",
+version: "ULTRA iOS INJ v2",
+subtitle: "ULTRA-iOS",
+icon: "ultra-v2.png",
+ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
+},
+
+korea: {
+title: "ULTRA iOS INJ v3",
+version: "ULTRA iOS INJ v3",
+subtitle: "ULTRA-iOS",
+icon: "ultra-v3.png",
+ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
+},
+
+taiwan: {
+title: "ULTRA iOS INJ v4",
+version: "ULTRA iOS INJ v4",
+subtitle: "ULTRA-iOS",
+icon: "ultra-v4.png",
+ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
+},
+
+global: {
+title: "ULTRA iOS INJ v5",
+version: "ULTRA iOS INJ v5",
+subtitle: "ULTRA-iOS",
+icon: "ultra-v5.png",
+ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/51968f3f-7c3/manifest.plist"
+}
+
 };
 
-const params=new URLSearchParams(
-window.location.search
-);
+const params = new URLSearchParams(window.location.search);
 
-const selectedRegion=
-params.get("region")||"india";
+const selectedRegion = params.get("region") || "india";
 
-const region=
-regions[selectedRegion]||regions.india;
+const region = regions[selectedRegion] || regions.india;
 
-const titleEl=
-document.getElementById("appTitle");
+const titleEl = document.getElementById("appTitle");
+const subtitleEl = document.getElementById("appSubtitle");
+const iconEl = document.getElementById("appIcon");
+const versionEl = document.getElementById("appVersion");
+const installBtn = document.getElementById("installBtn");
 
-const subtitleEl=
-document.getElementById("appSubtitle");
+document.title = region.title;
 
-const iconEl=
-document.getElementById("appIcon");
+titleEl.textContent = region.title;
+subtitleEl.textContent = region.subtitle;
+versionEl.textContent = region.version;
 
-const installBtn=
-document.getElementById("installBtn");
+iconEl.src = region.icon;
+iconEl.alt = region.title;
 
-document.title=region.title;
-
-titleEl.textContent=
-region.title;
-
-subtitleEl.textContent=
-region.subtitle;
-
-iconEl.src=
-region.icon;
-
-iconEl.alt=
-region.title;
-
-installBtn.href=
-region.ota;
+installBtn.href = region.ota;
 
 
 /* PARTICLES */
 
-const canvas=
-document.getElementById("particles");
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
 
-const ctx=
-canvas.getContext("2d");
-
-let particles=[];
-let width=0;
-let height=0;
+let particles = [];
+let width = 0;
+let height = 0;
 
 function resizeCanvas(){
 
-width=
-canvas.width=
-window.innerWidth;
-
-height=
-canvas.height=
-window.innerHeight;
+width = canvas.width = window.innerWidth;
+height = canvas.height = window.innerHeight;
 
 }
 
 function createParticles(){
 
-particles=[];
+particles = [];
 
-const count=
-Math.min(
+const count = Math.min(
 70,
-Math.max(
-28,
-Math.floor(window.innerWidth/6)
-)
+Math.max(28,Math.floor(window.innerWidth/6))
 );
 
 for(let i=0;i<count;i++){
@@ -599,20 +523,11 @@ for(let i=0;i<count;i++){
 particles.push({
 
 x:Math.random()*width,
-
 y:Math.random()*height,
-
-size:
-Math.random()*1.7+.4,
-
-speed:
-Math.random()*.35+.08,
-
-drift:
-(Math.random()-.5)*.25,
-
-alpha:
-Math.random()*.55+.1
+size:Math.random()*1.7+.4,
+speed:Math.random()*.35+.08,
+drift:(Math.random()-.5)*.25,
+alpha:Math.random()*.55+.1
 
 });
 
@@ -622,33 +537,20 @@ Math.random()*.55+.1
 
 function drawParticles(){
 
-ctx.clearRect(
-0,
-0,
-width,
-height
-);
+ctx.clearRect(0,0,width,height);
 
 for(const p of particles){
 
-p.y-=p.speed;
-p.x+=p.drift;
+p.y -= p.speed;
+p.x += p.drift;
 
-if(p.y<-10){
-
-p.y=
-height+10;
-
-p.x=
-Math.random()*width;
-
+if(p.y < -10){
+p.y = height+10;
+p.x = Math.random()*width;
 }
 
-if(p.x<-10)
-p.x=width+10;
-
-if(p.x>width+10)
-p.x=-10;
+if(p.x < -10) p.x = width+10;
+if(p.x > width+10) p.x = -10;
 
 ctx.beginPath();
 
@@ -660,21 +562,14 @@ p.size,
 Math.PI*2
 );
 
-ctx.fillStyle=
-`rgba(190,120,255,${p.alpha})`;
-
-ctx.shadowBlur=8;
-
-ctx.shadowColor=
-"rgba(170,0,255,.7)";
-
+ctx.fillStyle = `rgba(190,120,255,${p.alpha})`;
+ctx.shadowBlur = 8;
+ctx.shadowColor = "rgba(170,0,255,.7)";
 ctx.fill();
 
 }
 
-requestAnimationFrame(
-drawParticles
-);
+requestAnimationFrame(drawParticles);
 
 }
 
@@ -682,13 +577,10 @@ resizeCanvas();
 createParticles();
 drawParticles();
 
-window.addEventListener(
-"resize",
-()=>{
+window.addEventListener("resize",()=>{
 resizeCanvas();
 createParticles();
-}
-);
+});
 
 </script>
 
