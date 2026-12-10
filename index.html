@@ -5,934 +5,1079 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
-
 <title>ULTRA-iOS</title>
 
 <style>
-*{
-box-sizing:border-box;
-margin:0;
-padding:0;
--webkit-tap-highlight-color:transparent;
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
 }
 
-html{
-min-height:100%;
-background:#07000d;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-min-height:100vh;
-min-height:100dvh;
-overflow-x:hidden;
-background:
-radial-gradient(circle at 50% 10%,rgba(153,0,255,.16),transparent 32%),
-radial-gradient(circle at 10% 80%,rgba(0,180,255,.08),transparent 28%),
-#07000d;
-color:#fff;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Arial,sans-serif;
+body {
+    min-height: 100vh;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+        "Segoe UI", sans-serif;
+
+    background:
+        radial-gradient(circle at 50% -10%, rgba(210,0,255,.45), transparent 40%),
+        radial-gradient(circle at 0% 35%, rgba(100,0,255,.25), transparent 40%),
+        radial-gradient(circle at 100% 75%, rgba(255,0,220,.2), transparent 40%),
+        #050008;
+
+    overflow-x: hidden;
+    perspective: 1000px;
+}
+
+/* =========================================================
+   PRELOADER
+========================================================= */
+
+#loader {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    background:
+        radial-gradient(circle, rgba(150,0,255,.15), transparent 50%),
+        #050008;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+#loader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.spinner-box {
+    position: relative;
+    width: 120px;
+    height: 120px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner-box::before {
+    content: "";
+    position: absolute;
+    inset: -35px;
+    border-radius: 50%;
+    border: 1px solid rgba(220,0,255,.15);
+    box-shadow:
+        0 0 30px rgba(200,0,255,.15),
+        inset 0 0 30px rgba(200,0,255,.1);
+
+    animation: bootPulse 1.5s ease-in-out infinite;
+}
+
+.spinner-box::after {
+    content: "";
+    position: absolute;
+    inset: -55px;
+    border-radius: 50%;
+    border: 1px dashed rgba(190,0,255,.2);
+
+    animation: bootOrbit 5s linear infinite;
+}
+
+.circle-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    border-top-color: #d000ff;
+    border-right-color: #00f0ff;
+
+    animation:
+        ringSpin 1.2s cubic-bezier(.68,-.55,.27,1.55) infinite,
+        ringGlow 1s ease-in-out infinite alternate;
+}
+
+.circle-ring-inner {
+    position: absolute;
+    inset: 15px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    border-bottom-color: #ff00c8;
+    border-left-color: #7200ff;
+
+    animation: ringSpinReverse .8s linear infinite;
+}
+
+@keyframes ringSpin {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes ringSpinReverse {
+    100% { transform: rotate(-360deg); }
+}
+
+@keyframes ringGlow {
+    from { filter: drop-shadow(0 0 4px #d000ff); }
+    to { filter: drop-shadow(0 0 22px #d000ff); }
+}
+
+@keyframes bootPulse {
+    50% {
+        transform: scale(1.15);
+        opacity: .35;
+    }
+}
+
+@keyframes bootOrbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loader-text {
+    margin-top: 25px;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: 4px;
+
+    background: linear-gradient(
+        90deg,
+        #ff00e6,
+        #fff,
+        #00f0ff,
+        #bd43ff
+    );
+
+    background-size: 300%;
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    animation:
+        textGlow 1.5s infinite alternate,
+        loaderTextMove 2s linear infinite;
+}
+
+@keyframes textGlow {
+    0% {
+        opacity: .5;
+        filter: blur(.5px);
+    }
+
+    100% {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes loaderTextMove {
+    to {
+        background-position: 300%;
+    }
+}
+
+/* =========================================================
+   FUTURISTIC BACKGROUND
+========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 0;
+    opacity: .18;
+
+    background-image:
+        linear-gradient(rgba(190,0,255,.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(190,0,255,.25) 1px, transparent 1px);
+
+    background-size: 45px 45px;
+
+    animation:
+        gridMove 8s linear infinite,
+        gridPulse 3s ease-in-out infinite alternate;
 }
 
-/* LOADER */
+@keyframes gridMove {
+    0% {
+        transform: translateY(0) perspective(700px) rotateX(10deg);
+    }
 
-#loader{
-position:fixed;
-inset:0;
-z-index:9999;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#07000d;
-transition:opacity .6s ease,visibility .6s ease;
+    100% {
+        transform: translateY(45px) perspective(700px) rotateX(10deg);
+    }
 }
 
-#loader.hide{
-opacity:0;
-visibility:hidden;
+@keyframes gridPulse {
+    from { opacity: .10; }
+    to { opacity: .24; }
 }
+
+/* HORIZONTAL DIGITAL HUD LINES */
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 2;
+
+    background:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0,
+            transparent 5px,
+            rgba(255,0,255,.018) 6px,
+            transparent 7px
+        );
+
+    animation: hudFlicker 4s infinite;
+}
+
+@keyframes hudFlicker {
+    0%, 90%, 100% { opacity: .5; }
+    92% { opacity: .8; }
+    94% { opacity: .3; }
+}
+
+/* =========================================================
+   AMBIENT ENERGY
+========================================================= */
+
+.glow {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
 
-.loader-box{text-align:center}
+    opacity: .8;
 
-.loader-logo{
-width:76px;
-height:76px;
-border-radius:22px;
-object-fit:cover;
-box-shadow:0 0 25px rgba(174,0,255,.55),0 0 70px rgba(174,0,255,.18);
-animation:loaderPulse 1.5s ease-in-out infinite;
-}
+    animation: ambient 6s ease-in-out infinite alternate;
+}
 
-.loader-text{
-margin-top:18px;
-font-size:13px;
-letter-spacing:4px;
-font-weight:700;
-color:rgba(255,255,255,.72);
+.glow.one {
+    background: rgba(170,0,255,.3);
+    left: -160px;
+    top: -150px;
 }
 
-.loader-line{
-width:120px;
-height:2px;
-margin:16px auto 0;
-overflow:hidden;
-border-radius:10px;
-background:rgba(255,255,255,.08);
+.glow.two {
+    background: rgba(255,0,220,.22);
+    right: -180px;
+    bottom: -150px;
+    animation-delay: 2s;
 }
+
+@keyframes ambient {
+    0% {
+        transform: translate(0,0) scale(1);
+        filter: blur(120px);
+    }
 
-.loader-line::after{
-content:"";
-display:block;
-width:45%;
-height:100%;
-border-radius:inherit;
-background:linear-gradient(90deg,#a100ff,#00d9ff);
-animation:loaderLine 1.2s ease-in-out infinite;
+    50% {
+        transform: translate(60px,30px) scale(1.15);
+        filter: blur(90px);
+    }
+
+    100% {
+        transform: translate(100px,60px) scale(1.3);
+        filter: blur(130px);
+    }
 }
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+.particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
 
-@keyframes loaderPulse{
-0%,100%{transform:scale(1)}
-50%{transform:scale(1.06)}
+    pointer-events: none;
+    z-index: 1;
 }
 
-@keyframes loaderLine{
-0%{transform:translateX(-120%)}
-100%{transform:translateX(280%)}
+.particle {
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+
+    background: #fff;
+
+    box-shadow:
+        0 0 6px #fff,
+        0 0 15px #d000ff;
+
+    animation: starFall linear infinite;
 }
+
+@keyframes starFall {
+    0% {
+        transform: translate3d(0,110vh,0) scale(.3);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
 
-/* BACKGROUND EFFECTS */
+    85% {
+        opacity: 1;
+    }
 
-.bg-glow{
-position:fixed;
-inset:0;
-pointer-events:none;
-overflow:hidden;
-z-index:0;
+    100% {
+        transform:
+            translate3d(60px,-10vh,0)
+            scale(1.4);
+
+        opacity: 0;
+    }
 }
+
+/* =========================================================
+   GLOBAL SCAN
+========================================================= */
+
+.scanline {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: -5%;
+
+    height: 3px;
+
+    z-index: 3;
+    pointer-events: none;
 
-.glow{
-position:absolute;
-width:380px;
-height:380px;
-border-radius:50%;
-filter:blur(100px);
-opacity:.13;
-}
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,0,255,.9),
+        #fff,
+        rgba(255,0,255,.9),
+        transparent
+    );
 
-.glow.one{
-top:-160px;
-left:-130px;
-background:#9b00ff;
-}
-
-.glow.two{
-right:-170px;
-top:30%;
-background:#00cfff;
+    box-shadow:
+        0 0 15px #ff00ff,
+        0 0 35px #b000ff;
+
+    opacity: .6;
+
+    animation: globalScan 5s cubic-bezier(.4,0,.2,1) infinite;
+}
+
+@keyframes globalScan {
+    from { top: -5%; }
+    to { top: 105%; }
 }
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+    position: relative;
+    z-index: 5;
 
-.glow.three{
-bottom:-180px;
-left:25%;
-background:#7800ff;
-}
-
-.grid{
-position:fixed;
-inset:0;
-z-index:0;
-pointer-events:none;
-opacity:.18;
-background-image:
-linear-gradient(rgba(174,0,255,.12) 1px,transparent 1px),
-linear-gradient(90deg,rgba(174,0,255,.12) 1px,transparent 1px);
-background-size:45px 45px;
-mask-image:linear-gradient(to bottom,transparent,black 15%,black 80%,transparent);
-}
-
-.scanline{
-position:fixed;
-left:0;
-right:0;
-top:-20%;
-height:1px;
-z-index:1;
-pointer-events:none;
-background:linear-gradient(90deg,transparent,rgba(157,0,255,.8),rgba(0,217,255,.8),transparent);
-box-shadow:0 0 15px rgba(157,0,255,.7),0 0 25px rgba(0,217,255,.5);
-animation:scan 7s linear infinite;
+    width: min(950px,94%);
+    margin: auto;
+
+    padding: 28px 0 70px;
 }
+
+/* =========================================================
+   HERO
+========================================================= */
 
-@keyframes scan{
-from{transform:translateY(0)}
-to{transform:translateY(140vh)}
+.hero {
+    text-align: center;
+    padding: 20px 10px 38px;
+
+    animation:
+        heroIn 1.2s cubic-bezier(.16,1,.3,1),
+        heroFloat 5s ease-in-out infinite 1.3s;
 }
-
-#particles{
-position:fixed;
-inset:0;
-z-index:0;
-pointer-events:none;
-}
 
-/* MAIN CONTAINER */
-
-.container{
-position:relative;
-z-index:2;
-width:min(94%,760px);
-margin:0 auto;
-padding:55px 0 60px;
+@keyframes heroIn {
+    from {
+        opacity: 0;
+        transform:
+            translateY(-45px)
+            scale(.9)
+            rotateX(-15deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
-/* HERO */
+@keyframes heroFloat {
+    0%,100% {
+        transform: translateY(0);
+    }
 
-.hero{
-text-align:center;
-padding:20px 10px 38px;
-}
-
-.hero-logo{
-width:108px;
-height:108px;
-object-fit:cover;
-border-radius:28px;
-box-shadow:0 0 25px rgba(174,0,255,.5),0 0 70px rgba(174,0,255,.16);
-animation:heroFloat 4s ease-in-out infinite;
-}
-
-@keyframes heroFloat{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-7px)}
-}
-
-.hero h1{
-margin-top:24px;
-font-size:clamp(35px,9vw,64px);
-line-height:1;
-font-weight:900;
-letter-spacing:-2px;
-background:linear-gradient(100deg,#fff 15%,#c45aff 48%,#00d9ff 85%);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-text-shadow:0 0 35px rgba(174,0,255,.18);
-}
-
-.hero p{
-margin-top:13px;
-color:rgba(255,255,255,.52);
-font-size:14px;
-letter-spacing:2px;
-font-weight:600;
-}
-
-.status{
-display:inline-flex;
-align-items:center;
-gap:8px;
-margin-top:18px;
-padding:8px 14px;
-border:1px solid rgba(0,255,180,.18);
-border-radius:100px;
-background:rgba(0,255,180,.05);
-color:rgba(190,255,235,.85);
-font-size:11px;
-font-weight:700;
-letter-spacing:1.5px;
-}
-
-.status-dot{
-width:7px;
-height:7px;
-border-radius:50%;
-background:#00ffad;
-box-shadow:0 0 10px #00ffad;
-animation:statusPulse 1.5s infinite;
-}
-
-@keyframes statusPulse{
-0%,100%{opacity:1}
-50%{opacity:.4}
-}
-
-/* SECTION */
-
-.section{
-margin-top:22px;
-}
-
-.section-title{
-display:flex;
-align-items:center;
-gap:12px;
-margin:0 3px 13px;
-color:rgba(255,255,255,.78);
-font-size:12px;
-font-weight:800;
-letter-spacing:2px;
-text-transform:uppercase;
-}
-
-.section-title::after{
-content:"";
-flex:1;
-height:1px;
-background:linear-gradient(90deg,rgba(174,0,255,.3),transparent);
-}
-
-/* ANTI REVOKE PROFILE */
-
-.profile-card{
-position:relative;
-overflow:hidden;
-padding:20px;
-border:1px solid rgba(255,255,255,.08);
-border-radius:22px;
-background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 15px 50px rgba(0,0,0,.18);
-backdrop-filter:blur(18px);
--webkit-backdrop-filter:blur(18px);
-transition:.25s ease;
-}
-
-.profile-card::before{
-content:"";
-position:absolute;
-inset:0;
-pointer-events:none;
-background:radial-gradient(circle at 10% 0%,rgba(174,0,255,.13),transparent 35%);
-}
-
-.profile-row{
-position:relative;
-z-index:1;
-display:flex;
-align-items:center;
-gap:15px;
-}
-
-.profile-icon{
-width:48px;
-height:48px;
-flex:0 0 48px;
-display:flex;
-align-items:center;
-justify-content:center;
-border-radius:15px;
-background:linear-gradient(145deg,rgba(162,0,255,.18),rgba(0,210,255,.08));
-border:1px solid rgba(174,0,255,.2);
-font-size:22px;
-box-shadow:0 0 25px rgba(174,0,255,.12);
-}
-
-.profile-info{
-min-width:0;
-flex:1;
-}
-
-.profile-info h3{
-font-size:16px;
-font-weight:800;
-}
-
-.profile-info p{
-margin-top:4px;
-color:rgba(255,255,255,.42);
-font-size:12px;
-}
-
-.apply-button{
-flex:0 0 auto;
-display:flex;
-align-items:center;
-justify-content:center;
-min-width:82px;
-min-height:38px;
-padding:0 13px;
-border-radius:12px;
-color:#9bffb5;
-background:linear-gradient(135deg,rgba(0,255,120,.16),rgba(0,200,255,.08));
-border:1px solid rgba(0,255,130,.55);
-box-shadow:0 0 18px rgba(0,255,130,.12);
-text-decoration:none;
-font-size:11px;
-font-weight:900;
-letter-spacing:1px;
-transition:.2s ease;
-}
-
-.apply-button:active{
-transform:scale(.94);
-background:rgba(0,255,130,.22);
-}
-
-/* ULTRA APPS MAIN BOX */
-
-.apps-container{
-position:relative;
-overflow:hidden;
-padding:22px;
-border:1px solid rgba(174,0,255,.30);
-border-radius:25px;
-background:linear-gradient(145deg,rgba(65,0,100,.22),rgba(13,0,27,.72));
-box-shadow:
-inset 0 1px 0 rgba(255,255,255,.04),
-0 0 25px rgba(145,0,255,.09),
-0 15px 50px rgba(0,0,0,.25);
-}
-
-.apps-container::before{
-content:"";
-position:absolute;
-inset:0;
-pointer-events:none;
-background:
-radial-gradient(circle at 0% 0%,rgba(174,0,255,.13),transparent 35%),
-radial-gradient(circle at 100% 100%,rgba(0,180,255,.07),transparent 35%);
-}
-
-.apps-heading{
-position:relative;
-z-index:1;
-margin-bottom:17px;
-}
-
-.apps-heading h2{
-font-size:23px;
-font-weight:900;
-letter-spacing:-.5px;
-}
-
-.apps-heading p{
-margin-top:7px;
-color:rgba(255,255,255,.55);
-font-size:13px;
-}
-
-/* APP CARDS */
-
-.apps-grid{
-position:relative;
-z-index:1;
-display:grid;
-gap:12px;
-}
-
-.app-card{
-position:relative;
-display:flex;
-align-items:center;
-gap:12px;
-min-height:96px;
-padding:12px;
-overflow:hidden;
-color:#fff;
-text-decoration:none;
-border:1px solid rgba(174,0,255,.27);
-border-radius:21px;
-background:linear-gradient(145deg,rgba(42,0,65,.55),rgba(17,0,30,.75));
-box-shadow:
-inset 0 1px 0 rgba(255,255,255,.035),
-0 8px 25px rgba(0,0,0,.16);
-transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
-}
-
-.app-card::before{
-content:"";
-position:absolute;
-width:130px;
-height:130px;
-top:-75px;
-left:-75px;
-border-radius:50%;
-background:rgba(165,0,255,.15);
-filter:blur(35px);
-pointer-events:none;
+    50% {
+        transform: translateY(-4px);
+    }
 }
 
-.app-card:active{
-transform:scale(.98);
-}
+/* =========================================================
+   LOGO
+========================================================= */
 
-@media(hover:hover){
-.app-card:hover{
-transform:translateY(-3px);
-border-color:rgba(174,0,255,.65);
-box-shadow:0 0 25px rgba(174,0,255,.13);
+.logo-wrap {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    margin: auto;
 }
+
+.logo-wrap::before {
+    content: "";
+
+    position: absolute;
+    inset: -12px;
+
+    border-radius: 36px;
+    border: 1px solid rgba(230,0,255,.5);
+
+    box-shadow:
+        0 0 25px rgba(220,0,255,.45),
+        inset 0 0 20px rgba(220,0,255,.25);
+
+    animation:
+        logoRing 2.5s ease-in-out infinite alternate,
+        logoPulse 3s ease-in-out infinite;
 }
+
+.logo-wrap::after {
+    content: "";
 
-.app-icon{
-position:relative;
-width:72px;
-height:72px;
-flex:0 0 72px;
+    position: absolute;
+    inset: -22px;
+
+    border-radius: 45px;
+    border: 1px dashed rgba(190,0,255,.4);
+
+    animation: logoOrbit 6s linear infinite;
 }
 
-.app-icon img{
-width:100%;
-height:100%;
-display:block;
-object-fit:cover;
-border-radius:16px;
-box-shadow:0 7px 20px rgba(0,0,0,.35),0 0 20px rgba(174,0,255,.12);
+@keyframes logoRing {
+    0% {
+        transform: scale(.98);
+        opacity: .5;
+    }
+
+    100% {
+        transform: scale(1.12);
+        opacity: 1;
+
+        box-shadow:
+            0 0 35px rgba(230,0,255,.8),
+            inset 0 0 30px rgba(220,0,255,.4);
+    }
 }
 
-.app-info{
-min-width:0;
-flex:1;
+@keyframes logoPulse {
+    50% {
+        border-color: rgba(0,240,255,.7);
+    }
 }
 
-.app-info h3{
-font-size:14px;
-line-height:1.25;
-font-weight:850;
-white-space:normal;
+@keyframes logoOrbit {
+    to {
+        transform: rotate(360deg);
+    }
 }
+
+.logo {
+    width: 130px;
+    height: 130px;
 
-.app-info p{
-margin-top:6px;
-color:rgba(255,255,255,.53);
-font-size:11px;
-font-weight:600;
+    object-fit: cover;
+    border-radius: 31px;
+
+    position: relative;
+    z-index: 1;
+
+    box-shadow:
+        0 0 35px rgba(200,0,255,.55),
+        0 0 80px rgba(170,0,255,.25);
+
+    animation: logoFloat 4s ease-in-out infinite;
 }
 
-.app-button{
-flex:0 0 auto;
-display:flex;
-align-items:center;
-justify-content:center;
-min-width:83px;
-min-height:36px;
-padding:0 10px;
-border-radius:12px;
-font-size:10px;
-font-weight:800;
-white-space:nowrap;
+@keyframes logoFloat {
+    0%,100% {
+        transform: translateY(0) rotateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px) rotateY(5deg);
+    }
 }
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+h1 {
+    margin-top: 28px;
 
-.install-button{
-color:#9bff9e;
-border:1px solid #20df52;
-background:rgba(0,255,65,.09);
-box-shadow:0 0 15px rgba(0,255,65,.12);
+    font-size: clamp(38px,8vw,68px);
+    line-height: 1;
+    font-weight: 950;
+    letter-spacing: -2px;
+
+    background: linear-gradient(
+        100deg,
+        #fff 5%,
+        #e15cff 35%,
+        #9a4dff 65%,
+        #00eaff 100%
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    filter: drop-shadow(0 0 25px rgba(190,0,255,.25));
 }
+
+.subtitle {
+    margin-top: 15px;
+
+    color: rgba(255,255,255,.55);
 
-.coming-button{
-color:#d6a4ff;
-border:1px solid rgba(165,0,255,.65);
-background:rgba(130,0,255,.08);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 3px;
 }
+
+/* =========================================================
+   SYSTEM STATUS
+========================================================= */
+
+.system-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 23px;
+    padding: 10px 19px;
+
+    border-radius: 50px;
+    border: 1px solid rgba(0,255,200,.3);
+
+    background: rgba(0,255,200,.045);
+
+    color: #aaffeb;
 
-/* FOOTER */
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 2px;
 
-.footer{
-padding:38px 0 10px;
-text-align:center;
-color:rgba(255,255,255,.25);
-font-size:10px;
-font-weight:700;
-letter-spacing:2px;
+    box-shadow:
+        0 0 20px rgba(0,255,200,.08),
+        inset 0 0 15px rgba(0,255,200,.04);
 }
 
-/* RESPONSIVE */
+.status-dot {
+    width: 8px;
+    height: 8px;
 
-@media(max-width:500px){
+    border-radius: 50%;
+    background: #00ffae;
 
-.container{
-width:min(92%,760px);
-padding-top:35px;
+    box-shadow: 0 0 12px #00ffae;
+
+    animation: statusPulse 1.2s ease-in-out infinite;
 }
 
-.hero{
-padding-bottom:30px;
+@keyframes statusPulse {
+    50% {
+        opacity: .35;
+        transform: scale(.7);
+    }
 }
+
+/* =========================================================
+   SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 28px 0 16px;
+
+    color: rgba(255,255,255,.75);
 
-.hero-logo{
-width:92px;
-height:92px;
-border-radius:24px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
 }
 
-.hero h1{
-margin-top:20px;
-font-size:40px;
+.section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        rgba(190,0,255,.7),
+        transparent
+    );
 }
+
+/* =========================================================
+   CONFIGURATION PROFILE
+========================================================= */
+
+.profile-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 20px;
+
+    border-radius: 25px;
+    border: 1px solid rgba(255,255,255,.1);
+
+    background: linear-gradient(
+        120deg,
+        rgba(190,0,255,.15),
+        rgba(255,255,255,.035),
+        rgba(0,220,255,.07)
+    );
 
-.hero p{
-font-size:11px;
-letter-spacing:1.5px;
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25),
+        inset 0 1px 0 rgba(255,255,255,.07);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    overflow: hidden;
 }
 
-.apps-container{
-padding:17px 12px;
+.profile-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255,255,255,.07),
+        transparent
+    );
+
+    transform: translateX(-100%);
+    animation: profileShine 5s ease-in-out infinite;
 }
 
-.apps-heading h2{
-font-size:21px;
+@keyframes profileShine {
+    0%, 65% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
 }
 
-.app-card{
-min-height:88px;
-gap:10px;
-padding:10px;
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
 }
+
+.profile-icon {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(180,0,255,.3),
+        rgba(0,180,255,.12)
+    );
+
+    border: 1px solid rgba(190,0,255,.3);
+
+    font-size: 27px;
 
-.app-icon{
-width:65px;
-height:65px;
-flex-basis:65px;
+    box-shadow: 0 0 22px rgba(170,0,255,.15);
 }
 
-.app-info h3{
-font-size:12px;
+.profile-text {
+    min-width: 0;
 }
 
-.app-info p{
-font-size:10px;
+.profile-text h2 {
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: -.3px;
 }
 
-.app-button{
-min-width:75px;
-min-height:33px;
-padding:0 7px;
-font-size:9px;
+.profile-text p {
+    margin-top: 6px;
+
+    color: rgba(255,255,255,.48);
+
+    font-size: 12px;
+    font-weight: 600;
 }
+
+.profile-btn {
+    position: relative;
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    min-width: 100px;
+    min-height: 46px;
+
+    padding: 0 17px;
+
+    border-radius: 15px;
+    border: 1px solid rgba(0,255,170,.5);
+
+    background: linear-gradient(
+        135deg,
+        rgba(0,255,170,.18),
+        rgba(0,180,255,.1)
+    );
+
+    color: #aaffdf;
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 950;
+    letter-spacing: 1.5px;
 
-.apply-button{
-min-width:72px;
-padding:0 9px;
-font-size:10px;
+    box-shadow:
+        0 0 18px rgba(0,255,170,.12),
+        inset 0 1px 0 rgba(255,255,255,.1);
+
+    transition: .25s ease;
 }
 
+.profile-btn:active {
+    transform: scale(.94);
 }
+
+/* =========================================================
+   PROFILE DOWNLOAD LINK
+========================================================= */
+
+.profile-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 48px;
+
+    margin-top: 12px;
 
-@media(max-width:350px){
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,.08);
 
-.app-icon{
-width:55px;
-height:55px;
-flex-basis:55px;
+    background: rgba(255,255,255,.025);
+
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .7px;
+
+    transition: .2s ease;
 }
 
-.app-button{
-min-width:68px;
-font-size:8px;
+.profile-link:active {
+    transform: scale(.98);
 }
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+    padding: 45px 10px 0;
+
+    text-align: center;
 
-.app-info h3{
-font-size:11px;
+    color: rgba(255,255,255,.25);
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+    .page {
+        width: 92%;
+        padding-top: 22px;
+    }
+
+    .hero {
+        padding-top: 12px;
+    }
+
+    .logo-wrap,
+    .logo {
+        width: 115px;
+        height: 115px;
+    }
+
+    h1 {
+        font-size: 43px;
+    }
+
+    .subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .profile-card {
+        padding: 15px;
+        border-radius: 22px;
+    }
+
+    .profile-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
+        font-size: 23px;
+    }
+
+    .profile-text h2 {
+        font-size: 14px;
+    }
+
+    .profile-text p {
+        font-size: 10px;
+    }
 
+    .profile-btn {
+        min-width: 82px;
+        min-height: 42px;
+        padding: 0 12px;
+        font-size: 10px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOADER -->
+<!-- PRELOADER -->
 
 <div id="loader">
-<div class="loader-box">
-<img src="ultra-logo.png" class="loader-logo" alt="ULTRA-iOS">
-<div class="loader-text">ULTRA-iOS</div>
-<div class="loader-line"></div>
-</div>
+
+    <div class="spinner-box">
+        <div class="circle-ring"></div>
+        <div class="circle-ring-inner"></div>
+    </div>
+
+    <div class="loader-text">
+        ULTRA-iOS
+    </div>
+
 </div>
 
-<!-- BACKGROUND -->
+<!-- BACKGROUND EFFECTS -->
 
-<div class="bg-glow">
 <div class="glow one"></div>
 <div class="glow two"></div>
-<div class="glow three"></div>
-</div>
 
-<div class="grid"></div>
+<div class="particles" id="particles"></div>
+
 <div class="scanline"></div>
 
-<canvas id="particles"></canvas>
+<!-- MAIN PAGE -->
 
-<!-- MAIN CONTENT -->
+<main class="page">
 
-<main class="container">
+    <!-- HERO -->
 
-<!-- HERO -->
+    <section class="hero">
 
-<section class="hero">
+        <div class="logo-wrap">
 
-<img src="ultra-logo.png" class="hero-logo" alt="ULTRA-iOS">
+            <img
+                src="ultra-logo.png"
+                class="logo"
+                alt="ULTRA-iOS Logo"
+            >
 
-<h1>ULTRA-iOS</h1>
+        </div>
 
-<p>PREMIUM iOS INSTALLATION HUB</p>
+        <h1>
+            ULTRA-iOS
+        </h1>
 
-<div class="status">
-<span class="status-dot"></span>
-SYSTEM ONLINE
-</div>
+        <p class="subtitle">
+            PREMIUM iOS INSTALLATION HUB
+        </p>
 
-</section>
+        <div class="system-status">
 
-<!-- CONFIGURATION PROFILE -->
+            <span class="status-dot"></span>
 
-<section class="section">
+            SYSTEM ONLINE
 
-<div class="section-title">
-Configuration Profile
-</div>
+        </div>
 
-<div class="card profile-card">
+    </section>
 
-<div class="profile-row">
+    <!-- CONFIGURATION PROFILE -->
 
-<div class="profile-icon">
-⚙️
-</div>
+    <div class="section-heading">
+        ⚡ Configuration Profile
+    </div>
 
-<div class="profile-info">
-<h3>ULTRA iOS Anti-Revoke</h3>
-<p>Install Configuration Profile</p>
-</div>
+    <section class="profile-card">
 
-<a
-href="ULTRA_iOS_AntiRevoke.mobileconfig"
-class="apply-button"
->
-APPLY
-</a>
+        <div class="profile-info">
 
-</div>
+            <div class="profile-icon">
+                ⚙️
+            </div>
 
-</div>
+            <div class="profile-text">
 
-</section>
+                <h2>
+                    ULTRA iOS Installer
+                </h2>
 
-<!-- ULTRA APPS -->
+                <p>
+                    Install Configuration Profile
+                </p>
 
-<section class="section">
+            </div>
 
-<div class="apps-container">
+        </div>
 
-<div class="apps-heading">
-<h2>📱 ULTRA Apps</h2>
-<p>Available applications and upcoming releases.</p>
-</div>
+        <a
+            class="profile-btn"
+            href="ULTRA_iOS_AntiRevoke.mobileconfig"
+        >
+            APPLY
+        </a>
 
-<div class="apps-grid">
+    </section>
 
-<!-- INDIA -->
+    <a
+        class="profile-link"
+        href="ULTRA_iOS_AntiRevoke.mobileconfig"
+    >
+        View Configuration Profile
+    </a>
 
-<a href="bgmi.html?region=india" class="app-card">
+    <!-- FOOTER -->
 
-<div class="app-icon">
-<img src="ULTRA_logo_1.png" alt="BGMI India">
-</div>
-
-<div class="app-info">
-<h3>BATTLEGROUNDS MOBILE</h3>
-<p>🇮🇳 India · ULTRA-iOS</p>
-</div>
-
-<div class="app-button install-button">
-↓ Install
-</div>
-
-</a>
-
-<!-- VIETNAM -->
-
-<div class="app-card">
-
-<div class="app-icon">
-<img src="ULTRA_logo_2.png" alt="PUBG Vietnam">
-</div>
-
-<div class="app-info">
-<h3>PUBG MOBILE</h3>
-<p>🇻🇳 Vietnam · ULTRA-iOS</p>
-</div>
-
-<div class="app-button coming-button">
-Coming Soon
-</div>
-
-</div>
-
-<!-- KOREA -->
-
-<div class="app-card">
-
-<div class="app-icon">
-<img src="ULTRA_logo_3.png" alt="PUBG Korea">
-</div>
-
-<div class="app-info">
-<h3>PUBG MOBILE</h3>
-<p>🇰🇷 Korean · ULTRA-iOS</p>
-</div>
-
-<div class="app-button coming-button">
-Coming Soon
-</div>
-
-</div>
-
-<!-- TAIWAN -->
-
-<div class="app-card">
-
-<div class="app-icon">
-<img src="ULTRA_logo_4.png" alt="PUBG Taiwan">
-</div>
-
-<div class="app-info">
-<h3>PUBG MOBILE</h3>
-<p>🇹🇼 Taiwan · ULTRA-iOS</p>
-</div>
-
-<div class="app-button coming-button">
-Coming Soon
-</div>
-
-</div>
-
-<!-- GLOBAL -->
-
-<div class="app-card">
-
-<div class="app-icon">
-<img src="ULTRA_logo_5.png" alt="PUBG Global">
-</div>
-
-<div class="app-info">
-<h3>PUBG MOBILE</h3>
-<p>🌐 Global · ULTRA-iOS</p>
-</div>
-
-<div class="app-button coming-button">
-Coming Soon
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</section>
-
-<!-- FOOTER -->
-
-<div class="footer">
-© 2026 ULTRA-iOS • ALL SYSTEMS OPERATIONAL
-</div>
+    <div class="footer">
+        © 2026 ULTRA-iOS · ALL SYSTEMS OPERATIONAL
+    </div>
 
 </main>
 
-<!-- JAVASCRIPT -->
-
 <script>
 
-/* LOADER */
+/* =========================================================
+   PRELOADER
+========================================================= */
 
-window.addEventListener("load",()=>{
-setTimeout(()=>{
-document.getElementById("loader").classList.add("hide");
-},700);
-});
+window.addEventListener("load", function() {
 
-/* PARTICLES */
+    setTimeout(function() {
 
-const canvas=document.getElementById("particles");
-const ctx=canvas.getContext("2d");
+        const loader = document.getElementById("loader");
 
-let particles=[];
-let width=0;
-let height=0;
+        if(loader) {
+            loader.classList.add("fade-out");
+        }
 
-function resizeCanvas(){
-
-width=canvas.width=window.innerWidth;
-height=canvas.height=window.innerHeight;
-
-}
-
-function createParticles(){
-
-particles=[];
-
-const count=Math.min(
-75,
-Math.max(30,Math.floor(window.innerWidth/6))
-);
-
-for(let i=0;i<count;i++){
-
-particles.push({
-
-x:Math.random()*width,
-y:Math.random()*height,
-size:Math.random()*1.7+.4,
-speed:Math.random()*.35+.08,
-drift:(Math.random()-.5)*.25,
-alpha:Math.random()*.55+.1
+    }, 900);
 
 });
 
-}
+
+/* =========================================================
+   PARTICLES
+========================================================= */
+
+const particleContainer =
+    document.getElementById("particles");
+
+const particleCount = 45;
+
+for(let i = 0; i < particleCount; i++) {
+
+    const particle =
+        document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left =
+        Math.random() * 100 + "%";
+
+    particle.style.animationDuration =
+        (Math.random() * 12 + 8) + "s";
+
+    particle.style.animationDelay =
+        (Math.random() * 15) + "s";
+
+    particle.style.opacity =
+        Math.random() * .8 + .2;
+
+    particle.style.transform =
+        "scale(" + (Math.random() * 1.5 + .5) + ")";
+
+    particleContainer.appendChild(particle);
 
 }
-
-function drawParticles(){
-
-ctx.clearRect(0,0,width,height);
-
-for(const p of particles){
-
-p.y-=p.speed;
-p.x+=p.drift;
-
-if(p.y<-10){
-p.y=height+10;
-p.x=Math.random()*width;
-}
-
-if(p.x<-10)p.x=width+10;
-if(p.x>width+10)p.x=-10;
-
-ctx.beginPath();
-
-ctx.arc(
-p.x,
-p.y,
-p.size,
-0,
-Math.PI*2
-);
-
-ctx.fillStyle=
-`rgba(190,120,255,${p.alpha})`;
-
-ctx.shadowBlur=8;
-ctx.shadowColor="rgba(170,0,255,.7)";
-
-ctx.fill();
-
-}
-
-requestAnimationFrame(drawParticles);
-
-}
-
-resizeCanvas();
-createParticles();
-drawParticles();
-
-window.addEventListener("resize",()=>{
-resizeCanvas();
-createParticles();
-});
 
 </script>
 
