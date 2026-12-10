@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
-<title>ULTRA iOS</title>
+<title>ULTRA-iOS</title>
 
 <style>
 *{
@@ -18,7 +18,6 @@
 html{
     min-height:100%;
     background:#07000d;
-    scroll-behavior:smooth;
 }
 
 body{
@@ -28,27 +27,15 @@ body{
     color:#fff;
     font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Arial,sans-serif;
     background:
-        radial-gradient(ellipse at 50% 12%,rgba(155,0,255,.24),transparent 38%),
-        radial-gradient(ellipse at 0% 55%,rgba(130,0,255,.13),transparent 35%),
-        radial-gradient(ellipse at 100% 75%,rgba(0,170,255,.12),transparent 35%),
+        radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.27),transparent 38%),
+        radial-gradient(ellipse at 100% 65%,rgba(255,0,210,.13),transparent 38%),
+        radial-gradient(ellipse at 0% 75%,rgba(0,180,255,.09),transparent 35%),
         #07000d;
 }
 
-.page{
-    position:relative;
-    z-index:2;
-    display:flex;
-    flex-direction:column;
-    width:100%;
-    min-height:100vh;
-    min-height:100dvh;
-    padding:
-        max(28px,env(safe-area-inset-top))
-        0
-        max(24px,env(safe-area-inset-bottom));
-}
+/* BACKGROUND */
 
-.background-effects{
+.bg-glow{
     position:fixed;
     inset:0;
     overflow:hidden;
@@ -58,29 +45,29 @@ body{
 
 .glow{
     position:absolute;
-    width:380px;
-    height:380px;
+    width:420px;
+    height:420px;
     border-radius:50%;
     filter:blur(110px);
-    opacity:.17;
+    opacity:.16;
 }
 
 .glow.one{
     top:-180px;
-    left:-120px;
+    left:-150px;
     background:#a000ff;
 }
 
 .glow.two{
-    top:35%;
     right:-200px;
-    background:#00cfff;
+    top:35%;
+    background:#00d9ff;
 }
 
 .glow.three{
     bottom:-200px;
-    left:20%;
-    background:#7900ff;
+    left:25%;
+    background:#d000ff;
 }
 
 .grid{
@@ -90,23 +77,23 @@ body{
     pointer-events:none;
     opacity:.12;
     background-image:
-        linear-gradient(rgba(174,0,255,.14) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(174,0,255,.14) 1px,transparent 1px);
-    background-size:48px 48px;
+        linear-gradient(rgba(174,0,255,.18) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(174,0,255,.18) 1px,transparent 1px);
+    background-size:45px 45px;
     mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent);
 }
 
 .scanline{
     position:fixed;
-    top:-20%;
     left:0;
     right:0;
+    top:-20%;
     height:1px;
     z-index:1;
     pointer-events:none;
-    background:linear-gradient(90deg,transparent,#a000ff,#00d9ff,transparent);
-    box-shadow:0 0 18px rgba(160,0,255,.8);
-    animation:scan 9s linear infinite;
+    background:linear-gradient(90deg,transparent,rgba(157,0,255,.8),rgba(0,217,255,.8),transparent);
+    box-shadow:0 0 15px rgba(157,0,255,.7),0 0 25px rgba(0,217,255,.5);
+    animation:scan 8s linear infinite;
 }
 
 @keyframes scan{
@@ -121,97 +108,115 @@ body{
     pointer-events:none;
 }
 
-.container{
-    width:min(92%,650px);
+/* PAGE */
+
+.page{
+    position:relative;
+    z-index:2;
+    width:min(92%,760px);
+    min-height:100vh;
+    min-height:100dvh;
     margin:0 auto;
+    padding:clamp(30px,6vh,65px) 0 25px;
+    display:flex;
+    flex-direction:column;
 }
 
 /* HERO */
 
 .hero{
     text-align:center;
-    padding:55px 10px 65px;
+    padding:clamp(25px,5vh,55px) 10px clamp(45px,8vh,85px);
 }
 
 .logo-wrap{
     position:relative;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width:156px;
-    height:156px;
-    margin-bottom:27px;
+    width:132px;
+    height:132px;
+    margin:0 auto;
+    display:grid;
+    place-items:center;
 }
 
-.logo-wrap::before,
+.logo-wrap::before{
+    content:"";
+    position:absolute;
+    inset:-12px;
+    border-radius:38px;
+    border:1px solid rgba(200,0,255,.45);
+    box-shadow:0 0 35px rgba(180,0,255,.3),inset 0 0 25px rgba(180,0,255,.16);
+    animation:logoPulse 3s ease-in-out infinite alternate;
+}
+
 .logo-wrap::after{
     content:"";
     position:absolute;
-    inset:0;
-    border:1px solid rgba(190,65,255,.25);
-    border-radius:38px;
-    animation:logoPulse 3.5s ease-in-out infinite;
-}
-
-.logo-wrap::after{
-    inset:-12px;
-    border-color:rgba(0,210,255,.12);
-    animation-delay:1.2s;
-}
-
-@keyframes logoPulse{
-    0%,100%{transform:scale(.96);opacity:.35}
-    50%{transform:scale(1.08);opacity:.9}
+    inset:-23px;
+    border-radius:48px;
+    border:1px dashed rgba(190,0,255,.25);
+    animation:orbit 14s linear infinite;
 }
 
 .logo{
-    width:130px;
-    height:130px;
-    object-fit:contain;
+    width:132px;
+    height:132px;
+    object-fit:cover;
     border-radius:32px;
-    box-shadow:
-        0 0 35px rgba(160,0,255,.35),
-        0 15px 40px rgba(0,0,0,.35);
-    animation:logoFloat 4s ease-in-out infinite;
+    position:relative;
+    z-index:1;
+    box-shadow:0 0 35px rgba(190,0,255,.4),0 15px 40px rgba(0,0,0,.3);
+    animation:float 4s ease-in-out infinite;
 }
 
-@keyframes logoFloat{
+@keyframes logoPulse{
+    from{transform:scale(.98);opacity:.5}
+    to{transform:scale(1.08);opacity:1}
+}
+
+@keyframes orbit{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes float{
     0%,100%{transform:translateY(0)}
-    50%{transform:translateY(-7px)}
+    50%{transform:translateY(-8px)}
 }
 
 .hero h1{
-    font-size:clamp(38px,9vw,62px);
+    margin-top:35px;
+    font-size:clamp(42px,8vw,68px);
     line-height:1;
     font-weight:950;
-    letter-spacing:-2.5px;
-    background:linear-gradient(100deg,#f5b5ff 5%,#bd54ff 48%,#48baff 95%);
+    letter-spacing:-2px;
+    background:linear-gradient(100deg,#fff 8%,#d45cff 48%,#00d9ff 95%);
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
+    filter:drop-shadow(0 0 24px rgba(180,0,255,.2));
 }
 
 .subtitle{
     margin-top:17px;
-    color:rgba(255,255,255,.53);
-    font-size:12px;
+    color:rgba(255,255,255,.52);
+    font-size:clamp(10px,2vw,13px);
     font-weight:800;
-    letter-spacing:2.8px;
+    letter-spacing:3px;
 }
 
 .status{
     display:inline-flex;
     align-items:center;
-    gap:9px;
-    margin-top:26px;
-    padding:11px 19px;
+    gap:10px;
+    margin-top:27px;
+    padding:12px 20px;
     border:1px solid rgba(0,255,180,.23);
     border-radius:100px;
     background:rgba(0,255,180,.045);
-    color:rgba(190,255,235,.9);
-    font-size:10px;
+    color:rgba(190,255,235,.85);
+    font-size:11px;
     font-weight:850;
     letter-spacing:2px;
+    box-shadow:0 0 22px rgba(0,255,180,.06);
 }
 
 .status-dot{
@@ -220,12 +225,11 @@ body{
     border-radius:50%;
     background:#00ffad;
     box-shadow:0 0 12px #00ffad;
-    animation:dotPulse 1.8s ease-in-out infinite;
+    animation:statusPulse 1.4s ease-in-out infinite;
 }
 
-@keyframes dotPulse{
-    0%,100%{opacity:1;transform:scale(1)}
-    50%{opacity:.45;transform:scale(.72)}
+@keyframes statusPulse{
+    50%{opacity:.35;transform:scale(.7)}
 }
 
 /* SECTION HEADING */
@@ -233,291 +237,391 @@ body{
 .section-heading{
     display:flex;
     align-items:center;
-    gap:14px;
-    margin-bottom:20px;
-    color:rgba(255,255,255,.78);
+    gap:16px;
+    margin-bottom:22px;
+    color:rgba(255,255,255,.76);
     font-size:12px;
     font-weight:900;
     letter-spacing:2.5px;
+    text-transform:uppercase;
 }
 
-.heading-line{
+.section-heading::after{
+    content:"";
     flex:1;
     height:1px;
-    background:linear-gradient(90deg,rgba(170,0,255,.8),rgba(0,200,255,.25),transparent);
+    background:linear-gradient(90deg,rgba(190,0,255,.75),transparent);
 }
 
-/* ANIMATED ORBIT ICON */
+/* FIRST ANIMATED ICON */
 
-.heading-symbol{
+.energy-icon{
     position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    width:28px;
+    height:28px;
     flex-shrink:0;
-    width:46px;
-    height:46px;
-    border:1px solid rgba(190,70,255,.5);
+    display:grid;
+    place-items:center;
     border-radius:50%;
-    background:rgba(120,0,255,.12);
-    box-shadow:0 0 22px rgba(170,0,255,.25);
+    background:radial-gradient(circle,rgba(210,80,255,.4),rgba(120,0,255,.12),transparent 75%);
+    box-shadow:0 0 15px rgba(190,0,255,.5);
+    animation:energyPulse 2s ease-in-out infinite;
 }
 
-.heading-symbol::before,
-.heading-symbol::after{
+.energy-icon::before{
     content:"";
     position:absolute;
-    width:27px;
-    height:11px;
-    border:1.5px solid #d65cff;
+    inset:-4px;
+    border:1px solid rgba(200,90,255,.65);
     border-radius:50%;
-    box-shadow:0 0 9px rgba(210,80,255,.65);
-    animation:orbit 3s linear infinite;
+    border-top-color:#00d9ff;
+    animation:energyRotate 3s linear infinite;
 }
 
-.heading-symbol::after{
-    border-color:#48dfff;
-    animation:orbitReverse 3s linear infinite;
-}
-
-.symbol-core{
-    width:7px;
-    height:7px;
+.energy-icon::after{
+    content:"";
+    position:absolute;
+    inset:-8px;
+    border:1px dashed rgba(170,0,255,.4);
     border-radius:50%;
-    background:#fff;
-    box-shadow:0 0 12px #fff,0 0 20px #b84dff;
+    animation:energyRotate 7s linear infinite reverse;
 }
 
-@keyframes orbit{
-    from{transform:rotate(0deg)}
+.energy-core{
+    color:#fff;
+    font-size:19px;
+    text-shadow:0 0 8px #d45cff,0 0 18px #a000ff;
+    animation:coreGlow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes energyPulse{
+    0%,100%{
+        transform:scale(.92);
+        box-shadow:0 0 10px rgba(190,0,255,.35);
+    }
+    50%{
+        transform:scale(1.12);
+        box-shadow:0 0 25px rgba(190,0,255,.8);
+    }
+}
+
+@keyframes energyRotate{
     to{transform:rotate(360deg)}
 }
 
-@keyframes orbitReverse{
-    from{transform:rotate(90deg)}
-    to{transform:rotate(-270deg)}
+@keyframes coreGlow{
+    from{opacity:.7;transform:scale(.9)}
+    to{opacity:1;transform:scale(1.15)}
 }
 
-/* INSTALLER */
+/* INSTALLER CARD */
 
-.profile-section{
-    margin-top:0;
-}
-
-.installer-card{
+.profile-card{
     position:relative;
     display:flex;
     align-items:center;
-    gap:17px;
-    min-height:120px;
-    padding:20px;
+    justify-content:space-between;
+    gap:18px;
+    min-height:125px;
+    padding:25px;
     overflow:hidden;
-    border:1px solid rgba(190,90,255,.24);
+    border:1px solid rgba(255,255,255,.11);
     border-radius:27px;
-    background:
-        linear-gradient(120deg,rgba(125,0,190,.19),rgba(255,255,255,.025) 55%,rgba(0,170,255,.12));
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.07),
-        0 18px 50px rgba(0,0,0,.2);
-    backdrop-filter:blur(20px);
-    -webkit-backdrop-filter:blur(20px);
+    background:linear-gradient(115deg,rgba(160,0,255,.17),rgba(255,255,255,.035),rgba(0,190,255,.08));
+    box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
 }
 
-.installer-card::before{
+.profile-card::before{
     content:"";
     position:absolute;
-    width:220px;
-    height:220px;
-    top:-150px;
-    left:10%;
+    width:260px;
+    height:260px;
+    top:-200px;
+    left:35%;
     border-radius:50%;
-    background:rgba(170,0,255,.2);
-    filter:blur(45px);
+    background:rgba(175,0,255,.2);
+    filter:blur(55px);
     pointer-events:none;
 }
 
-.apple-icon{
-    position:relative;
-    z-index:1;
+.profile-card::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:65%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+    transform:skewX(-20deg);
+    animation:shine 5s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes shine{
+    0%,65%{left:-100%}
+    100%{left:150%}
+}
+
+.profile-info{
     display:flex;
     align-items:center;
-    justify-content:center;
-    flex-shrink:0;
-    width:78px;
-    height:78px;
-    border:1px solid rgba(190,60,255,.4);
-    border-radius:23px;
-    background:linear-gradient(145deg,rgba(140,0,255,.28),rgba(30,0,70,.55));
-    box-shadow:0 0 25px rgba(150,0,255,.2);
-}
-
-.apple-icon svg{
-    width:37px;
-    height:37px;
-    fill:#fff;
-    filter:drop-shadow(0 0 8px rgba(255,255,255,.25));
-}
-
-.installer-details{
+    gap:18px;
+    min-width:0;
     position:relative;
     z-index:1;
-    flex:1;
-    min-width:0;
 }
 
-.installer-details h2{
-    font-size:clamp(15px,4vw,20px);
+/* WHITE APPLE LOGO */
+
+.profile-icon{
+    width:65px;
+    height:65px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:20px;
+    border:1px solid rgba(190,0,255,.32);
+    background:linear-gradient(145deg,rgba(170,0,255,.3),rgba(0,170,255,.12));
+    box-shadow:0 0 25px rgba(170,0,255,.18);
+}
+
+.apple-icon{
+    color:#ffffff;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:39px;
+    font-weight:400;
+    line-height:1;
+}
+
+.profile-text h2{
+    font-size:clamp(15px,3vw,19px);
     font-weight:900;
     letter-spacing:-.4px;
 }
 
-.installer-details p{
+.profile-text p{
     margin-top:8px;
     color:rgba(255,255,255,.48);
     font-size:12px;
-    font-weight:650;
+    font-weight:600;
+    line-height:1.5;
 }
 
-.apply-btn{
+.profile-btn{
     position:relative;
-    z-index:1;
+    z-index:2;
     display:inline-flex;
     align-items:center;
     justify-content:center;
     flex-shrink:0;
     min-width:112px;
-    min-height:54px;
-    padding:0 17px;
-    border:1px solid rgba(0,255,180,.5);
-    border-radius:17px;
-    background:linear-gradient(135deg,rgba(0,255,180,.12),rgba(0,180,255,.12));
-    box-shadow:0 0 22px rgba(0,255,180,.1),inset 0 1px 0 rgba(255,255,255,.08);
+    min-height:50px;
+    padding:0 20px;
+    border:1px solid rgba(0,255,170,.48);
+    border-radius:16px;
+    background:linear-gradient(135deg,rgba(0,255,170,.17),rgba(0,180,255,.1));
     color:#aaffdf;
     text-decoration:none;
     font-size:12px;
     font-weight:950;
-    letter-spacing:2px;
+    letter-spacing:1.7px;
+    box-shadow:0 0 22px rgba(0,255,170,.1),inset 0 1px 0 rgba(255,255,255,.1);
     transition:.2s ease;
 }
 
-.apply-btn:active{
-    transform:scale(.95);
+.profile-btn:active{
+    transform:scale(.94);
 }
 
-/* GUIDE */
+/* INSTALLATION GUIDE */
 
-.guide-card{
+.guide{
     position:relative;
-    margin-top:35px;
-    padding:25px 23px 27px;
-    overflow:hidden;
-    border:1px solid rgba(165,55,255,.25);
-    border-radius:27px;
-    background:
-        linear-gradient(145deg,rgba(95,0,135,.17),rgba(255,255,255,.018));
-    box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.035),
-        0 20px 55px rgba(0,0,0,.18);
-}
-
-.guide-card::after{
-    content:"";
-    position:absolute;
-    width:200px;
-    height:200px;
-    right:-130px;
-    bottom:-140px;
-    border-radius:50%;
-    background:rgba(0,160,255,.13);
-    filter:blur(45px);
-    pointer-events:none;
+    margin-top:30px;
+    padding:24px 22px;
+    border:1px solid rgba(180,0,255,.22);
+    border-radius:24px;
+    background:linear-gradient(145deg,rgba(130,0,255,.12),rgba(255,255,255,.025),rgba(0,160,255,.045));
+    box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
 }
 
 .guide-title{
-    position:relative;
-    z-index:1;
     display:flex;
     align-items:center;
     gap:13px;
-    margin-bottom:26px;
-}
-
-.guide-title h2{
-    font-size:clamp(16px,4.2vw,21px);
+    margin-bottom:24px;
+    font-size:17px;
     font-weight:900;
-    letter-spacing:-.5px;
+    letter-spacing:-.3px;
 }
 
-.guide-title .heading-symbol{
-    width:43px;
-    height:43px;
-}
+/* PREMIUM 3D HOLOGRAPHIC REACTOR */
 
-.steps{
+.guide-animation{
     position:relative;
-    z-index:1;
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(180,0,255,.3),rgba(0,190,255,.08) 55%,transparent 75%);
+    filter:drop-shadow(0 0 10px rgba(170,0,255,.6));
+    animation:reactorPulse 2.5s ease-in-out infinite;
+}
+
+.reactor-ring{
+    position:absolute;
+    width:34px;
+    height:14px;
+    border:1.5px solid #c45cff;
+    border-radius:50%;
+    box-shadow:0 0 9px rgba(190,70,255,.8);
+}
+
+.ring-one{
+    animation:reactorSpin 3s linear infinite;
+}
+
+.ring-two{
+    border-color:#00d9ff;
+    transform:rotate(60deg);
+    animation:reactorSpinTwo 3s linear infinite;
+}
+
+.ring-three{
+    border-color:#ff54db;
+    transform:rotate(-60deg);
+    animation:reactorSpinThree 4s linear infinite;
+}
+
+.reactor-core{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:
+        0 0 7px #fff,
+        0 0 15px #00d9ff,
+        0 0 25px #a000ff;
+    animation:coreFlash 1.2s ease-in-out infinite alternate;
+}
+
+.reactor-particle{
+    position:absolute;
+    width:4px;
+    height:4px;
+    border-radius:50%;
+    background:#fff;
+    box-shadow:0 0 9px #00d9ff;
+}
+
+.particle-one{
+    animation:particleOrbit 2s linear infinite;
+}
+
+.particle-two{
+    background:#d45cff;
+    box-shadow:0 0 9px #d45cff;
+    animation:particleOrbit 3s linear infinite reverse;
+}
+
+@keyframes reactorPulse{
+    0%,100%{
+        transform:scale(.92);
+        filter:brightness(.85);
+    }
+    50%{
+        transform:scale(1.12);
+        filter:brightness(1.4);
+    }
+}
+
+@keyframes reactorSpin{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes reactorSpinTwo{
+    to{transform:rotate(420deg)}
+}
+
+@keyframes reactorSpinThree{
+    to{transform:rotate(300deg)}
+}
+
+@keyframes coreFlash{
+    from{transform:scale(.65);opacity:.65}
+    to{transform:scale(1.3);opacity:1}
+}
+
+@keyframes particleOrbit{
+    from{transform:rotate(0deg) translateX(20px)}
+    to{transform:rotate(360deg) translateX(20px)}
+}
+
+/* GUIDE STEPS */
+
+.guide-list{
+    list-style:none;
     display:flex;
     flex-direction:column;
     gap:19px;
 }
 
-.step{
+.guide-list li{
     display:flex;
     align-items:flex-start;
     gap:14px;
+    color:rgba(255,255,255,.76);
+    font-size:13px;
+    font-weight:550;
+    line-height:1.7;
 }
 
 .step-number{
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    width:27px;
+    height:27px;
     flex-shrink:0;
-    width:38px;
-    height:38px;
-    border:1px solid rgba(180,45,255,.38);
-    border-radius:12px;
-    background:rgba(130,0,255,.13);
-    color:#d68aff;
-    font-size:12px;
-    font-weight:950;
-    box-shadow:0 0 14px rgba(150,0,255,.1);
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(190,0,255,.35);
+    border-radius:9px;
+    background:rgba(160,0,255,.15);
+    color:#e0a1ff;
+    font-size:11px;
+    font-weight:900;
+    box-shadow:0 0 13px rgba(170,0,255,.1);
 }
 
-.step p{
-    padding-top:7px;
-    color:rgba(255,255,255,.7);
-    font-size:13px;
-    line-height:1.65;
-    font-weight:550;
-}
-
-.step strong{
+.guide-list strong{
     color:#fff;
-    font-weight:850;
+    font-weight:800;
 }
 
 .guide-ending{
-    position:relative;
-    z-index:1;
-    margin-top:28px;
-    padding-top:21px;
-    border-top:1px solid rgba(180,70,255,.18);
+    margin-top:26px;
+    padding-top:19px;
+    border-top:1px solid rgba(190,0,255,.2);
     text-align:center;
-    color:#d99bff;
-    font-size:12px;
+    color:#dca0ff;
+    font-size:13px;
     font-weight:950;
     letter-spacing:2px;
-    text-shadow:0 0 14px rgba(180,60,255,.45);
+    text-shadow:0 0 16px rgba(190,0,255,.35);
 }
 
 /* FOOTER */
 
 .footer{
     margin-top:auto;
-    padding:55px 10px 10px;
+    padding:65px 10px 20px;
     text-align:center;
-    color:rgba(255,255,255,.27);
-    font-size:9px;
+    color:rgba(255,255,255,.26);
+    font-size:10px;
     font-weight:800;
     letter-spacing:2px;
 }
@@ -525,110 +629,98 @@ body{
 /* RESPONSIVE */
 
 @media(max-width:500px){
-    .page{
-        padding-top:max(18px,env(safe-area-inset-top));
-    }
 
-    .container{
-        width:91%;
+    .page{
+        width:92%;
+        padding-top:25px;
     }
 
     .hero{
-        padding:52px 8px 55px;
+        padding-top:35px;
+        padding-bottom:65px;
     }
 
-    .logo-wrap{
-        width:140px;
-        height:140px;
-        margin-bottom:25px;
+    .logo-wrap,
+    .logo{
+        width:112px;
+        height:112px;
     }
 
     .logo{
-        width:116px;
-        height:116px;
-        border-radius:29px;
+        border-radius:27px;
     }
 
     .hero h1{
-        font-size:42px;
+        margin-top:31px;
+        font-size:43px;
     }
 
     .subtitle{
-        font-size:10px;
         letter-spacing:2px;
     }
 
-    .installer-card{
-        gap:12px;
-        min-height:105px;
-        padding:15px;
+    .profile-card{
+        min-height:112px;
+        padding:17px;
+        gap:10px;
         border-radius:23px;
+    }
+
+    .profile-info{
+        gap:12px;
+    }
+
+    .profile-icon{
+        width:52px;
+        height:52px;
+        border-radius:16px;
     }
 
     .apple-icon{
-        width:62px;
-        height:62px;
-        border-radius:19px;
+        font-size:32px;
     }
 
-    .apple-icon svg{
-        width:31px;
-        height:31px;
+    .profile-text h2{
+        font-size:14px;
     }
 
-    .apply-btn{
-        min-width:91px;
-        min-height:48px;
+    .profile-text p{
+        font-size:10px;
+    }
+
+    .profile-btn{
+        min-width:86px;
+        min-height:44px;
         padding:0 12px;
-        font-size:11px;
+        font-size:10px;
     }
 
-    .guide-card{
-        margin-top:28px;
-        padding:21px 17px 24px;
-        border-radius:23px;
+    .guide{
+        padding:21px 17px;
+        margin-top:24px;
     }
 
-    .steps{
+    .guide-title{
+        font-size:15px;
+    }
+
+    .guide-list{
         gap:17px;
     }
 
-    .step{
+    .guide-list li{
         gap:11px;
+        font-size:12px;
     }
 
     .step-number{
-        width:35px;
-        height:35px;
+        width:25px;
+        height:25px;
     }
 
-    .step p{
+    .guide-ending{
         font-size:12px;
-        padding-top:5px;
-    }
-
-    .footer{
-        padding-top:45px;
-        font-size:8px;
-    }
-}
-
-@media(min-width:700px){
-    .hero{
-        padding-top:70px;
-        padding-bottom:75px;
-    }
-
-    .guide-card{
-        padding:30px;
-    }
-
-    .steps{
-        gap:22px;
-    }
-
-    .step p{
-        font-size:14px;
+        letter-spacing:1.5px;
     }
 }
 
@@ -646,7 +738,7 @@ body{
 
 <body>
 
-<div class="background-effects">
+<div class="bg-glow">
     <div class="glow one"></div>
     <div class="glow two"></div>
     <div class="glow three"></div>
@@ -654,19 +746,20 @@ body{
 
 <div class="grid"></div>
 <div class="scanline"></div>
+
 <canvas id="particles"></canvas>
 
-<div class="page">
+<main class="page">
 
-<main class="container">
+    <!-- HERO -->
 
-    <header class="hero">
+    <section class="hero">
 
         <div class="logo-wrap">
             <img
-                class="logo"
                 src="ultra-logo.png"
-                alt="ULTRA iOS Logo"
+                class="logo"
+                alt="ULTRA-iOS Logo"
             >
         </div>
 
@@ -681,94 +774,101 @@ body{
             SYSTEM ONLINE
         </div>
 
-    </header>
+    </section>
 
-    <section class="profile-section">
+    <!-- INSTALLER -->
 
-        <div class="section-heading">
-            <span class="heading-symbol">
-                <span class="symbol-core"></span>
-            </span>
+    <div class="section-heading">
 
-            <span>CONFIGURATION PROFILE</span>
+        <span class="energy-icon">
+            <span class="energy-core">✦</span>
+        </span>
 
-            <span class="heading-line"></span>
-        </div>
+        CONFIGURATION PROFILE
 
-        <div class="installer-card">
+    </div>
 
-            <div class="apple-icon" aria-label="Apple">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M16.37 12.3c.02 2.16 1.9 2.88 1.92 2.89-.02.05-.3 1.04-.98 2.06-.59.88-1.2 1.75-2.16 1.77-.94.02-1.24-.57-2.31-.57-1.07 0-1.4.55-2.29.59-.92.04-1.62-.95-2.21-1.82-1.2-1.74-2.12-4.92-.89-7.07.61-1.07 1.7-1.75 2.88-1.77.9-.02 1.74.62 2.3.62.55 0 1.59-.77 2.68-.66.46.02 1.75.19 2.58 1.42-.07.04-1.54.9-1.52 2.54ZM14.6 6.72c.48-.58.8-1.38.71-2.18-.69.03-1.52.46-2.02 1.04-.45.51-.84 1.33-.73 2.11.77.06 1.56-.39 2.04-.97Z"/>
-                </svg>
+    <section class="profile-card">
+
+        <div class="profile-info">
+
+            <div class="profile-icon apple-icon">
+                
             </div>
 
-            <div class="installer-details">
+            <div class="profile-text">
                 <h2>ULTRA iOS Installer</h2>
                 <p>Install Configuration Profile</p>
             </div>
 
-            <a
-                class="apply-btn"
-                href="ULTRA_iOS_AntiRevoke.mobileconfig"
-            >
-                APPLY
-            </a>
-
         </div>
+
+        <a
+            class="profile-btn"
+            href="ULTRA_iOS_AntiRevoke.mobileconfig"
+        >
+            APPLY
+        </a>
 
     </section>
 
-    <section class="guide-card">
+    <!-- INSTALLATION GUIDE -->
 
-        <div class="guide-title">
+    <section class="guide">
 
-            <span class="heading-symbol">
-                <span class="symbol-core"></span>
+        <h2 class="guide-title">
+
+            <span class="guide-animation">
+                <span class="reactor-ring ring-one"></span>
+                <span class="reactor-ring ring-two"></span>
+                <span class="reactor-ring ring-three"></span>
+                <span class="reactor-core"></span>
+                <span class="reactor-particle particle-one"></span>
+                <span class="reactor-particle particle-two"></span>
             </span>
 
-            <h2>ULTRA iOS Installation Guide</h2>
+            ULTRA iOS Installation Guide
 
-        </div>
+        </h2>
 
-        <div class="steps">
+        <ol class="guide-list">
 
-            <div class="step">
+            <li>
                 <span class="step-number">01</span>
-                <p>Tap the <strong>Apply</strong> button to begin the installation process.</p>
-            </div>
+                <span>Tap the <strong>Apply</strong> button to begin the installation process.</span>
+            </li>
 
-            <div class="step">
+            <li>
                 <span class="step-number">02</span>
-                <p>Open <strong>Settings</strong> on your iPhone or iPad.</p>
-            </div>
+                <span>Open <strong>Settings</strong> on your iPhone or iPad.</span>
+            </li>
 
-            <div class="step">
+            <li>
                 <span class="step-number">03</span>
-                <p>Navigate to <strong>General → VPN &amp; Device Management.</strong></p>
-            </div>
+                <span>Navigate to <strong>General → VPN &amp; Device Management.</strong></span>
+            </li>
 
-            <div class="step">
+            <li>
                 <span class="step-number">04</span>
-                <p>Select <strong>ULTRA iOS</strong> from the available profiles.</p>
-            </div>
+                <span>Select <strong>ULTRA iOS</strong> from the available profiles.</span>
+            </li>
 
-            <div class="step">
+            <li>
                 <span class="step-number">05</span>
-                <p>Tap <strong>Install</strong> and enter your device passcode when prompted.</p>
-            </div>
+                <span>Tap <strong>Install</strong> and enter your device passcode when prompted.</span>
+            </li>
 
-            <div class="step">
+            <li>
                 <span class="step-number">06</span>
-                <p>Return to your <strong>Home Screen</strong> and locate the ULTRA iOS app.</p>
-            </div>
+                <span>Return to your Home Screen and locate the <strong>ULTRA iOS</strong> app.</span>
+            </li>
 
-            <div class="step">
+            <li>
                 <span class="step-number">07</span>
-                <p>Open the app and install your <strong>preferred game version.</strong></p>
-            </div>
+                <span>Open the app and install your preferred game version.</span>
+            </li>
 
-        </div>
+        </ol>
 
         <div class="guide-ending">
             ⸻ ULTRAiOS is Future ⸻
@@ -776,15 +876,16 @@ body{
 
     </section>
 
+    <!-- FOOTER -->
+
+    <footer class="footer">
+        © 2026 ULTRA-iOS · ALL SYSTEMS OPERATIONAL
+    </footer>
+
 </main>
 
-<footer class="footer">
-    © 2026 ULTRA-iOS · ALL SYSTEMS OPERATIONAL
-</footer>
-
-</div>
-
 <script>
+
 /* PARTICLE BACKGROUND */
 
 const canvas = document.getElementById("particles");
@@ -793,84 +894,110 @@ const ctx = canvas.getContext("2d");
 let particles = [];
 let width = 0;
 let height = 0;
-let animationFrame;
+let animationId;
 
 function resizeCanvas(){
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
 
     width = window.innerWidth;
     height = window.innerHeight;
 
-    canvas.width = width * ratio;
-    canvas.height = height * ratio;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
 
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
 
-    createParticles();
 }
 
 function createParticles(){
+
     particles = [];
 
     const count = Math.min(
         75,
-        Math.max(30, Math.floor(width / 6))
+        Math.max(30,Math.floor(width / 5))
     );
 
     for(let i = 0; i < count; i++){
+
         particles.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            size: Math.random() * 1.5 + .4,
-            speed: Math.random() * .3 + .08,
-            drift: (Math.random() - .5) * .2,
-            alpha: Math.random() * .45 + .12
+
+            x:Math.random() * width,
+            y:Math.random() * height,
+            size:Math.random() * 1.5 + .4,
+            speed:Math.random() * .3 + .08,
+            drift:(Math.random() - .5) * .2,
+            alpha:Math.random() * .55 + .15
+
         });
+
     }
+
 }
 
 function drawParticles(){
-    ctx.clearRect(0, 0, width, height);
+
+    ctx.clearRect(0,0,width,height);
 
     for(const p of particles){
+
         p.y -= p.speed;
         p.x += p.drift;
 
-        if(p.y < -8){
-            p.y = height + 8;
+        if(p.y < -10){
+            p.y = height + 10;
             p.x = Math.random() * width;
         }
 
-        if(p.x < -8) p.x = width + 8;
-        if(p.x > width + 8) p.x = -8;
+        if(p.x < -10) p.x = width + 10;
+        if(p.x > width + 10) p.x = -10;
 
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
 
-        ctx.fillStyle = `rgba(195,125,255,${p.alpha})`;
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(200,150,255,${p.alpha})`;
         ctx.shadowBlur = 9;
-        ctx.shadowColor = "rgba(175,0,255,.7)";
+        ctx.shadowColor = "rgba(180,0,255,.8)";
         ctx.fill();
+
     }
 
-    animationFrame = requestAnimationFrame(drawParticles);
+    animationId = requestAnimationFrame(drawParticles);
+
 }
 
 resizeCanvas();
+createParticles();
 drawParticles();
 
-window.addEventListener("resize", resizeCanvas);
+let resizeTimer;
 
-document.addEventListener("visibilitychange", () => {
-    if(document.hidden){
-        cancelAnimationFrame(animationFrame);
-    }else{
+window.addEventListener("resize",()=>{
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(()=>{
+
+        cancelAnimationFrame(animationId);
+        resizeCanvas();
+        createParticles();
         drawParticles();
-    }
+
+    },150);
+
 });
+
 </script>
 
 </body>
