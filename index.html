@@ -5,905 +5,570 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
+
 <title>ULTRA-iOS</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
 }
 
-html {
-    scroll-behavior: smooth;
+html{
+    min-height:100%;
+    background:#07000d;
 }
 
-body {
-    min-height: 100vh;
-    color: #fff;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-        "Segoe UI", sans-serif;
-
+body{
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Arial,sans-serif;
     background:
-        radial-gradient(circle at 50% -10%, rgba(210,0,255,.45), transparent 40%),
-        radial-gradient(circle at 0% 35%, rgba(100,0,255,.25), transparent 40%),
-        radial-gradient(circle at 100% 75%, rgba(255,0,220,.2), transparent 40%),
-        #050008;
-
-    overflow-x: hidden;
-    perspective: 1000px;
+        radial-gradient(ellipse at 50% 5%,rgba(174,0,255,.27),transparent 38%),
+        radial-gradient(ellipse at 100% 65%,rgba(255,0,210,.13),transparent 38%),
+        radial-gradient(ellipse at 0% 75%,rgba(0,180,255,.09),transparent 35%),
+        #07000d;
 }
 
-/* =========================================================
-   PRELOADER
-========================================================= */
+/* BACKGROUND */
 
-#loader {
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    background:
-        radial-gradient(circle, rgba(150,0,255,.15), transparent 50%),
-        #050008;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    transition: opacity .8s ease, visibility .8s ease;
+.bg-glow{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
 }
 
-#loader.fade-out {
-    opacity: 0;
-    visibility: hidden;
+.glow{
+    position:absolute;
+    width:420px;
+    height:420px;
+    border-radius:50%;
+    filter:blur(110px);
+    opacity:.16;
 }
 
-.spinner-box {
-    position: relative;
-    width: 120px;
-    height: 120px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.glow.one{
+    top:-180px;
+    left:-150px;
+    background:#a000ff;
 }
 
-.spinner-box::before {
-    content: "";
-    position: absolute;
-    inset: -35px;
-    border-radius: 50%;
-    border: 1px solid rgba(220,0,255,.15);
-    box-shadow:
-        0 0 30px rgba(200,0,255,.15),
-        inset 0 0 30px rgba(200,0,255,.1);
-
-    animation: bootPulse 1.5s ease-in-out infinite;
+.glow.two{
+    right:-200px;
+    top:35%;
+    background:#00d9ff;
 }
 
-.spinner-box::after {
-    content: "";
-    position: absolute;
-    inset: -55px;
-    border-radius: 50%;
-    border: 1px dashed rgba(190,0,255,.2);
-
-    animation: bootOrbit 5s linear infinite;
+.glow.three{
+    bottom:-200px;
+    left:25%;
+    background:#d000ff;
 }
 
-.circle-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    border-top-color: #d000ff;
-    border-right-color: #00f0ff;
-
-    animation:
-        ringSpin 1.2s cubic-bezier(.68,-.55,.27,1.55) infinite,
-        ringGlow 1s ease-in-out infinite alternate;
-}
-
-.circle-ring-inner {
-    position: absolute;
-    inset: 15px;
-    border-radius: 50%;
-    border: 2px solid transparent;
-    border-bottom-color: #ff00c8;
-    border-left-color: #7200ff;
-
-    animation: ringSpinReverse .8s linear infinite;
-}
-
-@keyframes ringSpin {
-    100% { transform: rotate(360deg); }
-}
-
-@keyframes ringSpinReverse {
-    100% { transform: rotate(-360deg); }
-}
-
-@keyframes ringGlow {
-    from { filter: drop-shadow(0 0 4px #d000ff); }
-    to { filter: drop-shadow(0 0 22px #d000ff); }
-}
-
-@keyframes bootPulse {
-    50% {
-        transform: scale(1.15);
-        opacity: .35;
-    }
-}
-
-@keyframes bootOrbit {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.loader-text {
-    margin-top: 25px;
-    font-size: 14px;
-    font-weight: 900;
-    letter-spacing: 4px;
-
-    background: linear-gradient(
-        90deg,
-        #ff00e6,
-        #fff,
-        #00f0ff,
-        #bd43ff
-    );
-
-    background-size: 300%;
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    animation:
-        textGlow 1.5s infinite alternate,
-        loaderTextMove 2s linear infinite;
-}
-
-@keyframes textGlow {
-    0% {
-        opacity: .5;
-        filter: blur(.5px);
-    }
-
-    100% {
-        opacity: 1;
-        filter: blur(0);
-    }
-}
-
-@keyframes loaderTextMove {
-    to {
-        background-position: 300%;
-    }
-}
-
-/* =========================================================
-   FUTURISTIC BACKGROUND
-========================================================= */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-
-    pointer-events: none;
-    z-index: 0;
-    opacity: .18;
-
+.grid{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.12;
     background-image:
-        linear-gradient(rgba(190,0,255,.25) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(190,0,255,.25) 1px, transparent 1px);
-
-    background-size: 45px 45px;
-
-    animation:
-        gridMove 8s linear infinite,
-        gridPulse 3s ease-in-out infinite alternate;
+        linear-gradient(rgba(174,0,255,.18) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(174,0,255,.18) 1px,transparent 1px);
+    background-size:45px 45px;
+    mask-image:linear-gradient(to bottom,transparent,black 15%,black 85%,transparent);
 }
 
-@keyframes gridMove {
-    0% {
-        transform: translateY(0) perspective(700px) rotateX(10deg);
+.scanline{
+    position:fixed;
+    left:0;
+    right:0;
+    top:-20%;
+    height:1px;
+    z-index:1;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent,rgba(157,0,255,.8),rgba(0,217,255,.8),transparent);
+    box-shadow:0 0 15px rgba(157,0,255,.7),0 0 25px rgba(0,217,255,.5);
+    animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+    from{transform:translateY(0)}
+    to{transform:translateY(140vh)}
+}
+
+#particles{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+}
+
+/* PAGE */
+
+.page{
+    position:relative;
+    z-index:2;
+    width:min(92%,760px);
+    min-height:100vh;
+    min-height:100dvh;
+    margin:0 auto;
+    padding:clamp(30px,6vh,65px) 0 25px;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+    padding:clamp(25px,5vh,55px) 10px clamp(45px,8vh,85px);
+}
+
+.logo-wrap{
+    position:relative;
+    width:132px;
+    height:132px;
+    margin:0 auto;
+    display:grid;
+    place-items:center;
+}
+
+.logo-wrap::before{
+    content:"";
+    position:absolute;
+    inset:-12px;
+    border-radius:38px;
+    border:1px solid rgba(200,0,255,.45);
+    box-shadow:0 0 35px rgba(180,0,255,.3),inset 0 0 25px rgba(180,0,255,.16);
+    animation:logoPulse 3s ease-in-out infinite alternate;
+}
+
+.logo-wrap::after{
+    content:"";
+    position:absolute;
+    inset:-23px;
+    border-radius:48px;
+    border:1px dashed rgba(190,0,255,.25);
+    animation:orbit 14s linear infinite;
+}
+
+.logo{
+    width:132px;
+    height:132px;
+    object-fit:cover;
+    border-radius:32px;
+    position:relative;
+    z-index:1;
+    box-shadow:0 0 35px rgba(190,0,255,.4),0 15px 40px rgba(0,0,0,.3);
+    animation:float 4s ease-in-out infinite;
+}
+
+@keyframes logoPulse{
+    from{transform:scale(.98);opacity:.5}
+    to{transform:scale(1.08);opacity:1}
+}
+
+@keyframes orbit{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes float{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+}
+
+.hero h1{
+    margin-top:35px;
+    font-size:clamp(42px,8vw,68px);
+    line-height:1;
+    font-weight:950;
+    letter-spacing:-2px;
+    background:linear-gradient(100deg,#fff 8%,#d45cff 48%,#00d9ff 95%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 0 24px rgba(180,0,255,.2));
+}
+
+.subtitle{
+    margin-top:17px;
+    color:rgba(255,255,255,.52);
+    font-size:clamp(10px,2vw,13px);
+    font-weight:800;
+    letter-spacing:3px;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    margin-top:27px;
+    padding:12px 20px;
+    border:1px solid rgba(0,255,180,.23);
+    border-radius:100px;
+    background:rgba(0,255,180,.045);
+    color:rgba(190,255,235,.85);
+    font-size:11px;
+    font-weight:850;
+    letter-spacing:2px;
+    box-shadow:0 0 22px rgba(0,255,180,.06);
+}
+
+.status-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:#00ffad;
+    box-shadow:0 0 12px #00ffad;
+    animation:statusPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes statusPulse{
+    50%{opacity:.35;transform:scale(.7)}
+}
+
+/* SECTION HEADING */
+
+.section-heading{
+    display:flex;
+    align-items:center;
+    gap:13px;
+    margin-bottom:20px;
+    color:rgba(255,255,255,.76);
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:2.5px;
+    text-transform:uppercase;
+}
+
+.section-heading::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,rgba(190,0,255,.75),transparent);
+}
+
+/* INSTALLER CARD */
+
+.profile-card{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:18px;
+    min-height:125px;
+    padding:25px;
+    overflow:hidden;
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:27px;
+    background:linear-gradient(115deg,rgba(160,0,255,.17),rgba(255,255,255,.035),rgba(0,190,255,.08));
+    box-shadow:0 20px 55px rgba(0,0,0,.27),inset 0 1px 0 rgba(255,255,255,.07);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
+}
+
+.profile-card::before{
+    content:"";
+    position:absolute;
+    width:260px;
+    height:260px;
+    top:-200px;
+    left:35%;
+    border-radius:50%;
+    background:rgba(175,0,255,.2);
+    filter:blur(55px);
+    pointer-events:none;
+}
+
+.profile-card::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:65%;
+    height:100%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+    transform:skewX(-20deg);
+    animation:shine 5s ease-in-out infinite;
+    pointer-events:none;
+}
+
+@keyframes shine{
+    0%,65%{left:-100%}
+    100%{left:150%}
+}
+
+.profile-info{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    min-width:0;
+    position:relative;
+    z-index:1;
+}
+
+/* WHITE APPLE LOGO */
+
+.profile-icon{
+    width:65px;
+    height:65px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:20px;
+    border:1px solid rgba(190,0,255,.32);
+    background:linear-gradient(145deg,rgba(170,0,255,.3),rgba(0,170,255,.12));
+    box-shadow:0 0 25px rgba(170,0,255,.18);
+}
+
+.apple-icon{
+    color:#ffffff;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+    font-size:39px;
+    font-weight:400;
+    line-height:1;
+}
+
+.profile-text h2{
+    font-size:clamp(15px,3vw,19px);
+    font-weight:900;
+    letter-spacing:-.4px;
+}
+
+.profile-text p{
+    margin-top:8px;
+    color:rgba(255,255,255,.48);
+    font-size:12px;
+    font-weight:600;
+    line-height:1.5;
+}
+
+.profile-btn{
+    position:relative;
+    z-index:2;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    min-width:112px;
+    min-height:50px;
+    padding:0 20px;
+    border:1px solid rgba(0,255,170,.48);
+    border-radius:16px;
+    background:linear-gradient(135deg,rgba(0,255,170,.17),rgba(0,180,255,.1));
+    color:#aaffdf;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:950;
+    letter-spacing:1.7px;
+    box-shadow:0 0 22px rgba(0,255,170,.1),inset 0 1px 0 rgba(255,255,255,.1);
+    transition:.2s ease;
+}
+
+.profile-btn:active{
+    transform:scale(.94);
+}
+
+/* INSTALLATION GUIDE */
+
+.guide{
+    position:relative;
+    margin-top:30px;
+    padding:24px 22px;
+    border:1px solid rgba(180,0,255,.22);
+    border-radius:24px;
+    background:linear-gradient(145deg,rgba(130,0,255,.12),rgba(255,255,255,.025),rgba(0,160,255,.045));
+    box-shadow:0 18px 45px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.04);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+}
+
+.guide-title{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    margin-bottom:24px;
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:-.3px;
+}
+
+.guide-title span{
+    font-size:21px;
+}
+
+.guide-list{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:19px;
+}
+
+.guide-list li{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    color:rgba(255,255,255,.76);
+    font-size:13px;
+    font-weight:550;
+    line-height:1.7;
+}
+
+.step-number{
+    width:27px;
+    height:27px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border:1px solid rgba(190,0,255,.35);
+    border-radius:9px;
+    background:rgba(160,0,255,.15);
+    color:#e0a1ff;
+    font-size:11px;
+    font-weight:900;
+    box-shadow:0 0 13px rgba(170,0,255,.1);
+}
+
+.guide-list strong{
+    color:#fff;
+    font-weight:800;
+}
+
+.guide-ending{
+    margin-top:26px;
+    padding-top:19px;
+    border-top:1px solid rgba(190,0,255,.2);
+    text-align:center;
+    color:#dca0ff;
+    font-size:13px;
+    font-weight:950;
+    letter-spacing:2px;
+    text-shadow:0 0 16px rgba(190,0,255,.35);
+}
+
+/* FOOTER */
+
+.footer{
+    margin-top:auto;
+    padding:65px 10px 20px;
+    text-align:center;
+    color:rgba(255,255,255,.26);
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:2px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:500px){
+
+    .page{
+        width:92%;
+        padding-top:25px;
     }
 
-    100% {
-        transform: translateY(45px) perspective(700px) rotateX(10deg);
-    }
-}
-
-@keyframes gridPulse {
-    from { opacity: .10; }
-    to { opacity: .24; }
-}
-
-/* HORIZONTAL DIGITAL HUD LINES */
-
-body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-
-    pointer-events: none;
-    z-index: 2;
-
-    background:
-        repeating-linear-gradient(
-            to bottom,
-            transparent 0,
-            transparent 5px,
-            rgba(255,0,255,.018) 6px,
-            transparent 7px
-        );
-
-    animation: hudFlicker 4s infinite;
-}
-
-@keyframes hudFlicker {
-    0%, 90%, 100% { opacity: .5; }
-    92% { opacity: .8; }
-    94% { opacity: .3; }
-}
-
-/* =========================================================
-   AMBIENT ENERGY
-========================================================= */
-
-.glow {
-    position: fixed;
-    width: 450px;
-    height: 450px;
-    border-radius: 50%;
-
-    filter: blur(120px);
-    pointer-events: none;
-    z-index: 0;
-
-    opacity: .8;
-
-    animation: ambient 6s ease-in-out infinite alternate;
-}
-
-.glow.one {
-    background: rgba(170,0,255,.3);
-    left: -160px;
-    top: -150px;
-}
-
-.glow.two {
-    background: rgba(255,0,220,.22);
-    right: -180px;
-    bottom: -150px;
-    animation-delay: 2s;
-}
-
-@keyframes ambient {
-    0% {
-        transform: translate(0,0) scale(1);
-        filter: blur(120px);
-    }
-
-    50% {
-        transform: translate(60px,30px) scale(1.15);
-        filter: blur(90px);
-    }
-
-    100% {
-        transform: translate(100px,60px) scale(1.3);
-        filter: blur(130px);
-    }
-}
-
-/* =========================================================
-   PARTICLES
-========================================================= */
-
-.particles {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-
-    pointer-events: none;
-    z-index: 1;
-}
-
-.particle {
-    position: absolute;
-
-    width: 2px;
-    height: 2px;
-    border-radius: 50%;
-
-    background: #fff;
-
-    box-shadow:
-        0 0 6px #fff,
-        0 0 15px #d000ff;
-
-    animation: starFall linear infinite;
-}
-
-@keyframes starFall {
-    0% {
-        transform: translate3d(0,110vh,0) scale(.3);
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 1;
-    }
-
-    100% {
-        transform:
-            translate3d(60px,-10vh,0)
-            scale(1.4);
-
-        opacity: 0;
-    }
-}
-
-/* =========================================================
-   GLOBAL SCAN
-========================================================= */
-
-.scanline {
-    position: fixed;
-    left: 0;
-    right: 0;
-    top: -5%;
-
-    height: 3px;
-
-    z-index: 3;
-    pointer-events: none;
-
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,0,255,.9),
-        #fff,
-        rgba(255,0,255,.9),
-        transparent
-    );
-
-    box-shadow:
-        0 0 15px #ff00ff,
-        0 0 35px #b000ff;
-
-    opacity: .6;
-
-    animation: globalScan 5s cubic-bezier(.4,0,.2,1) infinite;
-}
-
-@keyframes globalScan {
-    from { top: -5%; }
-    to { top: 105%; }
-}
-
-/* =========================================================
-   PAGE
-========================================================= */
-
-.page {
-    position: relative;
-    z-index: 5;
-
-    width: min(950px,94%);
-    margin: auto;
-
-    padding: 28px 0 70px;
-}
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    text-align: center;
-    padding: 20px 10px 38px;
-
-    animation:
-        heroIn 1.2s cubic-bezier(.16,1,.3,1),
-        heroFloat 5s ease-in-out infinite 1.3s;
-}
-
-@keyframes heroIn {
-    from {
-        opacity: 0;
-        transform:
-            translateY(-45px)
-            scale(.9)
-            rotateX(-15deg);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@keyframes heroFloat {
-    0%,100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-4px);
-    }
-}
-
-/* =========================================================
-   LOGO
-========================================================= */
-
-.logo-wrap {
-    position: relative;
-    width: 130px;
-    height: 130px;
-    margin: auto;
-}
-
-.logo-wrap::before {
-    content: "";
-
-    position: absolute;
-    inset: -12px;
-
-    border-radius: 36px;
-    border: 1px solid rgba(230,0,255,.5);
-
-    box-shadow:
-        0 0 25px rgba(220,0,255,.45),
-        inset 0 0 20px rgba(220,0,255,.25);
-
-    animation:
-        logoRing 2.5s ease-in-out infinite alternate,
-        logoPulse 3s ease-in-out infinite;
-}
-
-.logo-wrap::after {
-    content: "";
-
-    position: absolute;
-    inset: -22px;
-
-    border-radius: 45px;
-    border: 1px dashed rgba(190,0,255,.4);
-
-    animation: logoOrbit 6s linear infinite;
-}
-
-@keyframes logoRing {
-    0% {
-        transform: scale(.98);
-        opacity: .5;
-    }
-
-    100% {
-        transform: scale(1.12);
-        opacity: 1;
-
-        box-shadow:
-            0 0 35px rgba(230,0,255,.8),
-            inset 0 0 30px rgba(220,0,255,.4);
-    }
-}
-
-@keyframes logoPulse {
-    50% {
-        border-color: rgba(0,240,255,.7);
-    }
-}
-
-@keyframes logoOrbit {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-.logo {
-    width: 130px;
-    height: 130px;
-
-    object-fit: cover;
-    border-radius: 31px;
-
-    position: relative;
-    z-index: 1;
-
-    box-shadow:
-        0 0 35px rgba(200,0,255,.55),
-        0 0 80px rgba(170,0,255,.25);
-
-    animation: logoFloat 4s ease-in-out infinite;
-}
-
-@keyframes logoFloat {
-    0%,100% {
-        transform: translateY(0) rotateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px) rotateY(5deg);
-    }
-}
-
-/* =========================================================
-   TITLE
-========================================================= */
-
-h1 {
-    margin-top: 28px;
-
-    font-size: clamp(38px,8vw,68px);
-    line-height: 1;
-    font-weight: 950;
-    letter-spacing: -2px;
-
-    background: linear-gradient(
-        100deg,
-        #fff 5%,
-        #e15cff 35%,
-        #9a4dff 65%,
-        #00eaff 100%
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    filter: drop-shadow(0 0 25px rgba(190,0,255,.25));
-}
-
-.subtitle {
-    margin-top: 15px;
-
-    color: rgba(255,255,255,.55);
-
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 3px;
-}
-
-/* =========================================================
-   SYSTEM STATUS
-========================================================= */
-
-.system-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    margin-top: 23px;
-    padding: 10px 19px;
-
-    border-radius: 50px;
-    border: 1px solid rgba(0,255,200,.3);
-
-    background: rgba(0,255,200,.045);
-
-    color: #aaffeb;
-
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 2px;
-
-    box-shadow:
-        0 0 20px rgba(0,255,200,.08),
-        inset 0 0 15px rgba(0,255,200,.04);
-}
-
-.status-dot {
-    width: 8px;
-    height: 8px;
-
-    border-radius: 50%;
-    background: #00ffae;
-
-    box-shadow: 0 0 12px #00ffae;
-
-    animation: statusPulse 1.2s ease-in-out infinite;
-}
-
-@keyframes statusPulse {
-    50% {
-        opacity: .35;
-        transform: scale(.7);
-    }
-}
-
-/* =========================================================
-   SECTION HEADINGS
-========================================================= */
-
-.section-heading {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    margin: 28px 0 16px;
-
-    color: rgba(255,255,255,.75);
-
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-}
-
-.section-heading::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-
-    background: linear-gradient(
-        90deg,
-        rgba(190,0,255,.7),
-        transparent
-    );
-}
-
-/* =========================================================
-   CONFIGURATION PROFILE
-========================================================= */
-
-.profile-card {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-
-    padding: 20px;
-
-    border-radius: 25px;
-    border: 1px solid rgba(255,255,255,.1);
-
-    background: linear-gradient(
-        120deg,
-        rgba(190,0,255,.15),
-        rgba(255,255,255,.035),
-        rgba(0,220,255,.07)
-    );
-
-    box-shadow:
-        0 15px 40px rgba(0,0,0,.25),
-        inset 0 1px 0 rgba(255,255,255,.07);
-
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-
-    overflow: hidden;
-}
-
-.profile-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        110deg,
-        transparent,
-        rgba(255,255,255,.07),
-        transparent
-    );
-
-    transform: translateX(-100%);
-    animation: profileShine 5s ease-in-out infinite;
-}
-
-@keyframes profileShine {
-    0%, 65% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-}
-
-.profile-info {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    min-width: 0;
-}
-
-.profile-icon {
-    width: 58px;
-    height: 58px;
-    flex-shrink: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 18px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(180,0,255,.3),
-        rgba(0,180,255,.12)
-    );
-
-    border: 1px solid rgba(190,0,255,.3);
-
-    font-size: 27px;
-
-    box-shadow: 0 0 22px rgba(170,0,255,.15);
-}
-
-.profile-text {
-    min-width: 0;
-}
-
-.profile-text h2 {
-    font-size: 17px;
-    font-weight: 900;
-    letter-spacing: -.3px;
-}
-
-.profile-text p {
-    margin-top: 6px;
-
-    color: rgba(255,255,255,.48);
-
-    font-size: 12px;
-    font-weight: 600;
-}
-
-.profile-btn {
-    position: relative;
-    z-index: 2;
-
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    min-width: 100px;
-    min-height: 46px;
-
-    padding: 0 17px;
-
-    border-radius: 15px;
-    border: 1px solid rgba(0,255,170,.5);
-
-    background: linear-gradient(
-        135deg,
-        rgba(0,255,170,.18),
-        rgba(0,180,255,.1)
-    );
-
-    color: #aaffdf;
-    text-decoration: none;
-
-    font-size: 12px;
-    font-weight: 950;
-    letter-spacing: 1.5px;
-
-    box-shadow:
-        0 0 18px rgba(0,255,170,.12),
-        inset 0 1px 0 rgba(255,255,255,.1);
-
-    transition: .25s ease;
-}
-
-.profile-btn:active {
-    transform: scale(.94);
-}
-
-/* =========================================================
-   PROFILE DOWNLOAD LINK
-========================================================= */
-
-.profile-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    min-height: 48px;
-
-    margin-top: 12px;
-
-    border-radius: 15px;
-    border: 1px solid rgba(255,255,255,.08);
-
-    background: rgba(255,255,255,.025);
-
-    color: rgba(255,255,255,.7);
-    text-decoration: none;
-
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: .7px;
-
-    transition: .2s ease;
-}
-
-.profile-link:active {
-    transform: scale(.98);
-}
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-.footer {
-    padding: 45px 10px 0;
-
-    text-align: center;
-
-    color: rgba(255,255,255,.25);
-
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-/* =========================================================
-   RESPONSIVE
-========================================================= */
-
-@media (max-width: 600px) {
-    .page {
-        width: 92%;
-        padding-top: 22px;
-    }
-
-    .hero {
-        padding-top: 12px;
+    .hero{
+        padding-top:35px;
+        padding-bottom:65px;
     }
 
     .logo-wrap,
-    .logo {
-        width: 115px;
-        height: 115px;
+    .logo{
+        width:112px;
+        height:112px;
     }
 
-    h1 {
-        font-size: 43px;
+    .logo{
+        border-radius:27px;
     }
 
-    .subtitle {
-        font-size: 10px;
-        letter-spacing: 2px;
+    .hero h1{
+        margin-top:31px;
+        font-size:43px;
     }
 
-    .profile-card {
-        padding: 15px;
-        border-radius: 22px;
+    .subtitle{
+        letter-spacing:2px;
     }
 
-    .profile-icon {
-        width: 50px;
-        height: 50px;
-        border-radius: 15px;
-        font-size: 23px;
+    .profile-card{
+        min-height:112px;
+        padding:17px;
+        gap:10px;
+        border-radius:23px;
     }
 
-    .profile-text h2 {
-        font-size: 14px;
+    .profile-info{
+        gap:12px;
     }
 
-    .profile-text p {
-        font-size: 10px;
+    .profile-icon{
+        width:52px;
+        height:52px;
+        border-radius:16px;
     }
 
-    .profile-btn {
-        min-width: 82px;
-        min-height: 42px;
-        padding: 0 12px;
-        font-size: 10px;
+    .apple-icon{
+        font-size:32px;
+    }
+
+    .profile-text h2{
+        font-size:14px;
+    }
+
+    .profile-text p{
+        font-size:10px;
+    }
+
+    .profile-btn{
+        min-width:86px;
+        min-height:44px;
+        padding:0 12px;
+        font-size:10px;
+    }
+
+    .guide{
+        padding:21px 17px;
+        margin-top:24px;
+    }
+
+    .guide-title{
+        font-size:15px;
+    }
+
+    .guide-list{
+        gap:17px;
+    }
+
+    .guide-list li{
+        gap:11px;
+        font-size:12px;
+    }
+
+    .step-number{
+        width:25px;
+        height:25px;
+    }
+
+    .guide-ending{
+        font-size:12px;
+        letter-spacing:1.5px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,
+    *::before,
+    *::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
     }
 }
 </style>
@@ -911,31 +576,16 @@ h1 {
 
 <body>
 
-<!-- PRELOADER -->
-
-<div id="loader">
-
-    <div class="spinner-box">
-        <div class="circle-ring"></div>
-        <div class="circle-ring-inner"></div>
-    </div>
-
-    <div class="loader-text">
-        ULTRA-iOS
-    </div>
-
+<div class="bg-glow">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
 </div>
 
-<!-- BACKGROUND EFFECTS -->
-
-<div class="glow one"></div>
-<div class="glow two"></div>
-
-<div class="particles" id="particles"></div>
-
+<div class="grid"></div>
 <div class="scanline"></div>
 
-<!-- MAIN PAGE -->
+<canvas id="particles"></canvas>
 
 <main class="page">
 
@@ -944,57 +594,44 @@ h1 {
     <section class="hero">
 
         <div class="logo-wrap">
-
             <img
                 src="ultra-logo.png"
                 class="logo"
                 alt="ULTRA-iOS Logo"
             >
-
         </div>
 
-        <h1>
-            ULTRA-iOS
-        </h1>
+        <h1>ULTRA-iOS</h1>
 
         <p class="subtitle">
             PREMIUM iOS INSTALLATION HUB
         </p>
 
-        <div class="system-status">
-
+        <div class="status">
             <span class="status-dot"></span>
-
             SYSTEM ONLINE
-
         </div>
 
     </section>
 
-    <!-- CONFIGURATION PROFILE -->
+    <!-- INSTALLER -->
 
     <div class="section-heading">
-        ⚡ Configuration Profile
+        <span>⚡</span>
+        CONFIGURATION PROFILE
     </div>
 
     <section class="profile-card">
 
         <div class="profile-info">
 
-            <div class="profile-icon">
-                ⚙️
+            <div class="profile-icon apple-icon">
+                
             </div>
 
             <div class="profile-text">
-
-                <h2>
-                    ULTRA iOS Installer
-                </h2>
-
-                <p>
-                    Install Configuration Profile
-                </p>
-
+                <h2>ULTRA iOS Installer</h2>
+                <p>Install Configuration Profile</p>
             </div>
 
         </div>
@@ -1008,76 +645,181 @@ h1 {
 
     </section>
 
-    <a
-        class="profile-link"
-        href="ULTRA_iOS_AntiRevoke.mobileconfig"
-    >
-        View Configuration Profile
-    </a>
+    <!-- INSTALLATION GUIDE -->
+
+    <section class="guide">
+
+        <h2 class="guide-title">
+            <span>⚡</span>
+            ULTRA iOS Installation Guide
+        </h2>
+
+        <ol class="guide-list">
+
+            <li>
+                <span class="step-number">01</span>
+                <span>Tap the <strong>Apply</strong> button to begin the installation process.</span>
+            </li>
+
+            <li>
+                <span class="step-number">02</span>
+                <span>Open <strong>Settings</strong> on your iPhone or iPad.</span>
+            </li>
+
+            <li>
+                <span class="step-number">03</span>
+                <span>Navigate to <strong>General → VPN &amp; Device Management.</strong></span>
+            </li>
+
+            <li>
+                <span class="step-number">04</span>
+                <span>Select <strong>ULTRA iOS</strong> from the available profiles.</span>
+            </li>
+
+            <li>
+                <span class="step-number">05</span>
+                <span>Tap <strong>Install</strong> and enter your device passcode when prompted.</span>
+            </li>
+
+            <li>
+                <span class="step-number">06</span>
+                <span>Return to your Home Screen and locate the <strong>ULTRA iOS</strong> app.</span>
+            </li>
+
+            <li>
+                <span class="step-number">07</span>
+                <span>Open the app and install your preferred game version.</span>
+            </li>
+
+        </ol>
+
+        <div class="guide-ending">
+            ⸻ ULTRAiOS is Future ⸻
+        </div>
+
+    </section>
 
     <!-- FOOTER -->
 
-    <div class="footer">
+    <footer class="footer">
         © 2026 ULTRA-iOS · ALL SYSTEMS OPERATIONAL
-    </div>
+    </footer>
 
 </main>
 
 <script>
 
-/* =========================================================
-   PRELOADER
-========================================================= */
+/* PARTICLE BACKGROUND */
 
-window.addEventListener("load", function() {
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
 
-    setTimeout(function() {
+let particles = [];
+let width = 0;
+let height = 0;
+let animationId;
 
-        const loader = document.getElementById("loader");
+function resizeCanvas(){
 
-        if(loader) {
-            loader.classList.add("fade-out");
-        }
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
 
-    }, 900);
+    width = window.innerWidth;
+    height = window.innerHeight;
 
-});
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
 
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
 
-/* =========================================================
-   PARTICLES
-========================================================= */
-
-const particleContainer =
-    document.getElementById("particles");
-
-const particleCount = 45;
-
-for(let i = 0; i < particleCount; i++) {
-
-    const particle =
-        document.createElement("span");
-
-    particle.className = "particle";
-
-    particle.style.left =
-        Math.random() * 100 + "%";
-
-    particle.style.animationDuration =
-        (Math.random() * 12 + 8) + "s";
-
-    particle.style.animationDelay =
-        (Math.random() * 15) + "s";
-
-    particle.style.opacity =
-        Math.random() * .8 + .2;
-
-    particle.style.transform =
-        "scale(" + (Math.random() * 1.5 + .5) + ")";
-
-    particleContainer.appendChild(particle);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
 
 }
+
+function createParticles(){
+
+    particles = [];
+
+    const count = Math.min(
+        75,
+        Math.max(30,Math.floor(width / 5))
+    );
+
+    for(let i = 0; i < count; i++){
+
+        particles.push({
+
+            x:Math.random() * width,
+            y:Math.random() * height,
+            size:Math.random() * 1.5 + .4,
+            speed:Math.random() * .3 + .08,
+            drift:(Math.random() - .5) * .2,
+            alpha:Math.random() * .55 + .15
+
+        });
+
+    }
+
+}
+
+function drawParticles(){
+
+    ctx.clearRect(0,0,width,height);
+
+    for(const p of particles){
+
+        p.y -= p.speed;
+        p.x += p.drift;
+
+        if(p.y < -10){
+            p.y = height + 10;
+            p.x = Math.random() * width;
+        }
+
+        if(p.x < -10) p.x = width + 10;
+        if(p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle = `rgba(200,150,255,${p.alpha})`;
+        ctx.shadowBlur = 9;
+        ctx.shadowColor = "rgba(180,0,255,.8)";
+        ctx.fill();
+
+    }
+
+    animationId = requestAnimationFrame(drawParticles);
+
+}
+
+resizeCanvas();
+createParticles();
+drawParticles();
+
+let resizeTimer;
+
+window.addEventListener("resize",()=>{
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(()=>{
+
+        cancelAnimationFrame(animationId);
+        resizeCanvas();
+        createParticles();
+        drawParticles();
+
+    },150);
+
+});
 
 </script>
 
