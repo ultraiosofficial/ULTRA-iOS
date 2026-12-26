@@ -6,395 +6,491 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07000d">
 
-<title>BGMI</title>
+<title>ULTRA iOS | Work In Progress</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    -webkit-tap-highlight-color:transparent;
+}
 
-html{
-min-height:100%;
-background:#07000d;
+:root{
+    --purple:#b43cff;
+    --cyan:#00d9ff;
+    --bg:#07000d;
+}
+
+html,body{
+    min-height:100%;
+    background:var(--bg);
 }
 
 body{
-min-height:100vh;
-min-height:100dvh;
-overflow-x:hidden;
-background:
-radial-gradient(circle at 50% 8%,rgba(153,0,255,.17),transparent 32%),
-radial-gradient(circle at 0% 70%,rgba(0,180,255,.08),transparent 30%),
-#07000d;
-color:#fff;
-font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,Arial,sans-serif;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow-x:hidden;
+    color:#fff;
+    font-family:-apple-system,BlinkMacSystemFont,
+    "SF Pro Display",Inter,Arial,sans-serif;
+    background:
+    radial-gradient(ellipse at 50% 35%,rgba(126,0,255,.20),transparent 48%),
+    radial-gradient(circle at 0% 85%,rgba(0,180,255,.08),transparent 35%),
+    #07000d;
 }
 
-.bg-glow{
-position:fixed;
-inset:0;
-overflow:hidden;
-pointer-events:none;
-z-index:0;
+/* BACKGROUND */
+
+.background{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+    z-index:0;
 }
 
 .glow{
-position:absolute;
-width:360px;
-height:360px;
-border-radius:50%;
-filter:blur(100px);
-opacity:.14;
+    position:absolute;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(110px);
+    opacity:.2;
 }
 
 .glow.one{
-top:-150px;
-left:-120px;
-background:#9c00ff;
+    background:#9d00ff;
+    top:-180px;
+    left:-120px;
 }
 
 .glow.two{
-right:-170px;
-top:35%;
-background:#00d9ff;
-}
-
-.glow.three{
-bottom:-180px;
-left:30%;
-background:#7600ff;
+    background:#00bfff;
+    right:-180px;
+    bottom:-100px;
 }
 
 .grid{
-position:fixed;
-inset:0;
-z-index:0;
-pointer-events:none;
-opacity:.18;
-background-image:
-linear-gradient(rgba(174,0,255,.12) 1px,transparent 1px),
-linear-gradient(90deg,rgba(174,0,255,.12) 1px,transparent 1px);
-background-size:45px 45px;
-mask-image:linear-gradient(
-to bottom,
-transparent,
-black 15%,
-black 80%,
-transparent
-);
-}
-
-.scanline{
-position:fixed;
-left:0;
-right:0;
-top:-20%;
-height:1px;
-z-index:1;
-pointer-events:none;
-background:linear-gradient(
-90deg,
-transparent,
-rgba(157,0,255,.8),
-rgba(0,217,255,.8),
-transparent
-);
-box-shadow:
-0 0 15px rgba(157,0,255,.7),
-0 0 25px rgba(0,217,255,.5);
-animation:scan 7s linear infinite;
-}
-
-@keyframes scan{
-from{transform:translateY(0)}
-to{transform:translateY(140vh)}
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    opacity:.14;
+    background-image:
+    linear-gradient(rgba(174,0,255,.16) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(174,0,255,.16) 1px,transparent 1px);
+    background-size:45px 45px;
+    mask-image:linear-gradient(to bottom,transparent,black 20%,black 80%,transparent);
 }
 
 #particles{
-position:fixed;
-inset:0;
-z-index:0;
-pointer-events:none;
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
 }
 
+.scanline{
+    position:fixed;
+    top:-10%;
+    left:0;
+    width:100%;
+    height:2px;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(90deg,transparent,var(--purple),var(--cyan),transparent);
+    box-shadow:0 0 20px var(--purple);
+    animation:scan 8s linear infinite;
+}
+
+@keyframes scan{
+    to{transform:translateY(120vh)}
+}
+
+/* MAIN */
+
 .container{
-position:relative;
-z-index:2;
-width:min(92%,620px);
-margin:0 auto;
-padding:25px 0 55px;
+    position:relative;
+    z-index:3;
+    width:min(92%,620px);
+    margin:auto;
+    padding:25px 0 35px;
 }
 
 .back{
-display:inline-flex;
-align-items:center;
-gap:7px;
-color:rgba(255,255,255,.55);
-text-decoration:none;
-font-size:12px;
-font-weight:700;
-letter-spacing:1px;
-padding:9px 13px;
-border:1px solid rgba(255,255,255,.07);
-border-radius:12px;
-background:rgba(255,255,255,.025);
-backdrop-filter:blur(12px);
--webkit-backdrop-filter:blur(12px);
-transition:.2s ease;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:11px 16px;
+    color:#e3c5ff;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:.7px;
+    border:1px solid rgba(180,60,255,.4);
+    border-radius:13px;
+    background:rgba(120,0,200,.10);
+    transition:.25s;
 }
 
 .back:active{
-transform:scale(.96);
+    transform:scale(.96);
 }
 
-.hero{
-text-align:center;
-padding:45px 10px 30px;
+/* HEADER */
+
+.brand{
+    text-align:center;
+    padding:36px 10px 0;
 }
 
-.app-icon-large{
-width:115px;
-height:115px;
-object-fit:cover;
-border-radius:29px;
-box-shadow:
-0 0 25px rgba(174,0,255,.48),
-0 0 70px rgba(174,0,255,.14),
-0 15px 35px rgba(0,0,0,.3);
-animation:float 4s ease-in-out infinite;
+.brand-name{
+    font-size:14px;
+    font-weight:950;
+    letter-spacing:5px;
+    background:linear-gradient(90deg,#fff,#c56aff,#00d9ff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
 }
 
-@keyframes float{
-0%,100%{transform:translateY(0)}
-50%{transform:translateY(-7px)}
+.brand-line{
+    width:55px;
+    height:2px;
+    margin:13px auto 0;
+    background:linear-gradient(90deg,var(--purple),var(--cyan));
+    box-shadow:0 0 12px var(--purple);
 }
 
-.hero h1{
-margin-top:23px;
-font-size:clamp(30px,8vw,48px);
-line-height:1;
-font-weight:900;
-letter-spacing:-1.8px;
-background:linear-gradient(
-100deg,
-#fff 10%,
-#c358ff 52%,
-#00d9ff 90%
-);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
+/* REACTOR */
+
+.reactor-section{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:48px 0 32px;
 }
 
-.hero-subtitle{
-margin-top:11px;
-color:rgba(255,255,255,.48);
-font-size:11px;
-font-weight:700;
-letter-spacing:1.8px;
-text-transform:uppercase;
+.reactor{
+    position:relative;
+    width:205px;
+    height:205px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    filter:drop-shadow(0 0 22px rgba(160,0,255,.3));
+}
+
+.ring{
+    position:absolute;
+    inset:0;
+    border-radius:50%;
+    border:2px solid transparent;
+}
+
+.ring-one{
+    border-top-color:#cf73ff;
+    border-bottom-color:#8b19ff;
+    animation:rotate 5s linear infinite;
+}
+
+.ring-two{
+    inset:12px;
+    border-left:2px solid var(--cyan);
+    border-right:2px solid var(--purple);
+    border-top:2px dashed rgba(255,255,255,.35);
+    animation:rotateReverse 7s linear infinite;
+}
+
+.ring-three{
+    inset:27px;
+    border:1px dashed rgba(192,100,255,.8);
+    animation:rotate 12s linear infinite;
+}
+
+.ring-four{
+    inset:43px;
+    border:2px solid rgba(180,60,255,.45);
+    box-shadow:inset 0 0 20px rgba(160,0,255,.2);
+    animation:pulse 2.5s ease-in-out infinite;
+}
+
+.core{
+    position:relative;
+    width:75px;
+    height:75px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border-radius:23px;
+    background:linear-gradient(145deg,#280047,#10001f);
+    border:1px solid rgba(200,120,255,.65);
+    box-shadow:
+    0 0 20px rgba(170,0,255,.6),
+    inset 0 0 20px rgba(150,0,255,.3);
+}
+
+.core span{
+    font-size:29px;
+    font-weight:950;
+    letter-spacing:-2px;
+    color:#fff;
+    text-shadow:0 0 15px #bd5cff;
+}
+
+.orbit-dot{
+    position:absolute;
+    width:9px;
+    height:9px;
+    top:12px;
+    left:50%;
+    border-radius:50%;
+    background:var(--cyan);
+    box-shadow:0 0 15px var(--cyan);
+}
+
+@keyframes rotate{
+    to{transform:rotate(360deg)}
+}
+
+@keyframes rotateReverse{
+    to{transform:rotate(-360deg)}
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(.96);opacity:.6}
+    50%{transform:scale(1.05);opacity:1}
+}
+
+/* STATUS */
+
+.heading{
+    text-align:center;
+}
+
+.heading h1{
+    font-size:clamp(27px,7vw,39px);
+    font-weight:950;
+    letter-spacing:-1.3px;
+    background:linear-gradient(90deg,#fff,#d18aff,#a33cff);
+    background-clip:text;
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.heading p{
+    margin-top:13px;
+    color:rgba(255,255,255,.55);
+    font-size:11px;
+    font-weight:750;
+    letter-spacing:2px;
 }
 
 .status{
-display:inline-flex;
-align-items:center;
-gap:8px;
-margin-top:17px;
-padding:8px 14px;
-border:1px solid rgba(0,255,180,.17);
-border-radius:100px;
-background:rgba(0,255,180,.04);
-color:rgba(190,255,235,.8);
-font-size:10px;
-font-weight:800;
-letter-spacing:1.4px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    margin-top:22px;
+    padding:10px 16px;
+    border:1px solid rgba(0,255,190,.2);
+    border-radius:50px;
+    background:rgba(0,255,180,.05);
+    color:#a6ffe3;
+    font-size:10px;
+    font-weight:850;
+    letter-spacing:1.5px;
 }
 
 .status-dot{
-width:7px;
-height:7px;
-border-radius:50%;
-background:#00ffad;
-box-shadow:0 0 10px #00ffad;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#00ffb0;
+    box-shadow:0 0 12px #00ffb0;
+    animation:blink 1.5s infinite;
 }
 
-.main-card{
-position:relative;
-overflow:hidden;
-padding:20px;
-border:1px solid rgba(255,255,255,.08);
-border-radius:25px;
-background:
-linear-gradient(
-145deg,
-rgba(255,255,255,.055),
-rgba(255,255,255,.015)
-);
-box-shadow:
-inset 0 1px 0 rgba(255,255,255,.04),
-0 20px 60px rgba(0,0,0,.22);
-backdrop-filter:blur(20px);
--webkit-backdrop-filter:blur(20px);
+@keyframes blink{
+    50%{opacity:.3}
 }
 
-.main-card::before{
-content:"";
-position:absolute;
-width:250px;
-height:250px;
-top:-180px;
-left:50%;
-transform:translateX(-50%);
-border-radius:50%;
-background:rgba(163,0,255,.18);
-filter:blur(50px);
-pointer-events:none;
+/* MAIN CARD */
+
+.card{
+    position:relative;
+    overflow:hidden;
+    margin-top:35px;
+    padding:25px 21px;
+    border:1px solid rgba(190,80,255,.24);
+    border-radius:23px;
+    background:linear-gradient(145deg,rgba(65,0,90,.38),rgba(5,15,30,.78));
+    box-shadow:
+    0 20px 60px rgba(0,0,0,.3),
+    inset 0 1px 0 rgba(255,255,255,.05);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
 }
 
-.install-btn{
-position:relative;
-display:flex;
-align-items:center;
-justify-content:center;
-min-height:58px;
-width:100%;
-overflow:hidden;
-color:#fff;
-text-decoration:none;
-border-radius:17px;
-border:1px solid rgba(199,105,255,.38);
-background:
-linear-gradient(
-135deg,
-rgba(147,0,255,.42),
-rgba(0,170,255,.18)
-);
-box-shadow:
-0 0 25px rgba(150,0,255,.16),
-inset 0 1px 0 rgba(255,255,255,.12);
-font-size:14px;
-font-weight:850;
-letter-spacing:.7px;
-transition:.2s ease;
+.card h2{
+    font-size:17px;
+    font-weight:900;
+    letter-spacing:.3px;
 }
 
-.install-btn::before{
-content:"";
-position:absolute;
-top:0;
-left:-100%;
-width:70%;
-height:100%;
-background:linear-gradient(
-90deg,
-transparent,
-rgba(255,255,255,.16),
-transparent
-);
-transform:skewX(-20deg);
-animation:shine 3.2s ease-in-out infinite;
+.description{
+    margin-top:12px;
+    color:rgba(255,255,255,.55);
+    font-size:13px;
+    line-height:1.8;
 }
 
-@keyframes shine{
-0%,35%{left:-100%}
-65%,100%{left:150%}
+/* PROGRESS */
+
+.progress-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:27px;
+    margin-bottom:12px;
 }
 
-.install-btn:active{
-transform:scale(.975);
+.progress-header span{
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.2px;
+    color:rgba(255,255,255,.7);
 }
 
-.install-icon{
-margin-right:9px;
-font-size:17px;
+.progress-track{
+    position:relative;
+    height:7px;
+    overflow:hidden;
+    border-radius:20px;
+    background:rgba(255,255,255,.08);
 }
 
-.download-btn{
-display:flex;
-align-items:center;
-justify-content:center;
-min-height:52px;
-width:100%;
-margin-top:11px;
-color:rgba(255,255,255,.78);
-text-decoration:none;
-border-radius:16px;
-border:1px solid rgba(255,255,255,.08);
-background:rgba(255,255,255,.025);
-font-size:13px;
-font-weight:750;
-transition:.2s ease;
+.progress-bar{
+    position:absolute;
+    left:-40%;
+    top:0;
+    width:40%;
+    height:100%;
+    border-radius:20px;
+    background:linear-gradient(90deg,var(--purple),#e4a4ff,var(--cyan));
+    box-shadow:0 0 15px rgba(180,60,255,.8);
+    animation:loading 2.2s ease-in-out infinite;
 }
 
-.download-btn:active{
-transform:scale(.975);
+@keyframes loading{
+    0%{left:-40%}
+    100%{left:110%}
 }
 
-.info{
-margin-top:20px;
-border-top:1px solid rgba(255,255,255,.055);
+/* ACTIVITY */
+
+.activity{
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid rgba(255,255,255,.07);
 }
 
-.info-row{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:20px;
-min-height:48px;
-border-bottom:1px solid rgba(255,255,255,.055);
+.activity-title{
+    margin-bottom:17px;
+    color:rgba(255,255,255,.4);
+    font-size:10px;
+    font-weight:850;
+    letter-spacing:1.6px;
 }
 
-.info-label{
-color:rgba(255,255,255,.4);
-font-size:11px;
-font-weight:650;
+.activity-row{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:15px 0;
 }
 
-.info-value{
-color:rgba(255,255,255,.75);
-font-size:11px;
-font-weight:750;
-text-align:right;
+.activity-icon{
+    width:29px;
+    height:29px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    border:1px solid rgba(170,70,255,.3);
+    border-radius:9px;
+    background:rgba(150,0,255,.12);
+    color:#d39aff;
+    font-size:14px;
 }
+
+.activity-text{
+    color:rgba(255,255,255,.75);
+    font-size:11px;
+    font-weight:700;
+}
+
+.activity-state{
+    margin-left:auto;
+    color:#bd7aff;
+    font-size:9px;
+    font-weight:850;
+    letter-spacing:1px;
+}
+
+/* FOOTER */
 
 .footer{
-padding-top:28px;
-text-align:center;
-color:rgba(255,255,255,.23);
-font-size:9px;
-font-weight:700;
-letter-spacing:1.7px;
+    padding:30px 10px 0;
+    text-align:center;
 }
 
-@media (max-width:500px){
-
-.container{
-width:min(92%,620px);
-padding-top:20px;
+.footer-brand{
+    font-size:12px;
+    font-weight:950;
+    letter-spacing:3px;
+    color:rgba(255,255,255,.5);
 }
 
-.hero{
-padding-top:38px;
+.copyright{
+    margin-top:10px;
+    color:rgba(255,255,255,.28);
+    font-size:9px;
+    letter-spacing:.6px;
+    line-height:1.8;
 }
 
-.app-icon-large{
-width:100px;
-height:100px;
-border-radius:25px;
+@media(max-width:500px){
+    .container{
+        padding-top:20px;
+    }
+
+    .reactor{
+        width:185px;
+        height:185px;
+    }
+
+    .card{
+        padding:22px 17px;
+    }
 }
 
-.hero h1{
-font-size:34px;
-}
-
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:0.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="bg-glow">
-<div class="glow one"></div>
-<div class="glow two"></div>
-<div class="glow three"></div>
+<div class="background">
+    <div class="glow one"></div>
+    <div class="glow two"></div>
 </div>
 
 <div class="grid"></div>
@@ -404,126 +500,129 @@ font-size:34px;
 <main class="container">
 
 <a href="index.html" class="back">
-‹&nbsp; BACK
+    ← BACK TO ULTRA iOS
 </a>
 
-<section class="hero">
+<header class="brand">
+    <div class="brand-name">ULTRA iOS</div>
+    <div class="brand-line"></div>
+</header>
 
-<img
-id="appIcon"
-class="app-icon-large"
-src="bgmi-icon.png"
-alt="BGMI"
->
+<section class="reactor-section">
 
-<h1 id="appTitle">
-BGMI
-</h1>
+    <div class="reactor">
 
-<p id="appSubtitle" class="hero-subtitle">
-BATTLEGROUNDS MOBILE INDIA
-</p>
+        <div class="ring ring-one"></div>
+        <div class="ring ring-two"></div>
+        <div class="ring ring-three"></div>
+        <div class="ring ring-four"></div>
+        <div class="orbit-dot"></div>
 
-<div class="status">
-<span class="status-dot"></span>
-READY TO INSTALL
-</div>
+        <div class="core">
+            <span>U</span>
+        </div>
+
+    </div>
 
 </section>
 
-<section class="main-card">
+<section class="heading">
 
-<a
-id="installBtn"
-class="install-btn"
-href="#"
->
-<span class="install-icon">↓</span>
-DIRECT OTA INSTALL
-</a>
+    <h1 id="appTitle">WORK IN PROGRESS</h1>
 
-<a
-class="download-btn"
-href="https://tense-natividad-fhfhc-3976233a.apps.mistral.run/stream/kb3zvzy41d?hash=f0fe0cbf503080c3&d=true"
-download
->
-DOWNLOAD IPA PACKAGE
-</a>
+    <p>ULTRA iOS INSTALLATION SYSTEM</p>
 
-<div class="info">
-
-<div class="info-row">
-<span class="info-label">Version</span>
-<span class="info-value" id="appVersion">BGMI</span>
-</div>
-
-<div class="info-row">
-<span class="info-label">Platform</span>
-<span class="info-value">iOS / iPadOS</span>
-</div>
-
-<div class="info-row">
-<span class="info-label">Package</span>
-<span class="info-value">IPA</span>
-</div>
-
-<div class="info-row">
-<span class="info-label">Certificate</span>
-<span class="info-value">ULTRA iOS Signed</span>
-</div>
-
-</div>
+    <div class="status">
+        <span class="status-dot"></span>
+        DEVELOPMENT IN PROGRESS
+    </div>
 
 </section>
 
-<div class="footer" id="appFooter">
-BGMI · ULTRA-iOS INSTALLATION HUB
-</div>
+<section class="card">
+
+    <h2 id="gameTitle">BGMI INSTALLATION</h2>
+
+    <p class="description">
+        We're working behind the scenes to bring you
+        a better, smoother and more reliable installation
+        experience. Something exciting is on its way.
+    </p>
+
+    <div class="progress-header">
+        <span>SYSTEM DEVELOPMENT</span>
+        <span>IN PROGRESS</span>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-bar"></div>
+    </div>
+
+    <div class="activity">
+
+        <div class="activity-title">
+            SYSTEM ACTIVITY
+        </div>
+
+        <div class="activity-row">
+            <div class="activity-icon">⚙</div>
+            <span class="activity-text">Installation Engine</span>
+            <span class="activity-state">WORKING</span>
+        </div>
+
+        <div class="activity-row">
+            <div class="activity-icon">◇</div>
+            <span class="activity-text">System Optimization</span>
+            <span class="activity-state">ONGOING</span>
+        </div>
+
+        <div class="activity-row">
+            <div class="activity-icon">✧</div>
+            <span class="activity-text">Installation Experience</span>
+            <span class="activity-state">BUILDING</span>
+        </div>
+
+    </div>
+
+</section>
+
+<footer class="footer">
+
+    <div class="footer-brand">ULTRA iOS</div>
+
+    <p class="copyright">
+        © 2026 ULTRA iOS. All Rights Reserved.<br>
+        Independent Project · Official ULTRA iOS Portal
+    </p>
+
+</footer>
 
 </main>
 
 <script>
 
+/* REGION CONFIGURATION */
+
 const regions = {
-    india: {
-        title: "BGMI",
-        subtitle: "BATTLEGROUNDS MOBILE INDIA",
-        icon: "ULTRA_logo_1.png",
-        version: "BGMI",
-        footer: "BGMI · ULTRA-iOS INSTALLATION HUB",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/98318c8d-fdd/manifest.plist"
+    india:{
+        title:"BGMI",
+        subtitle:"BATTLEGROUNDS MOBILE INDIA"
     },
-    vietnam: {
-        title: "ULTRA iOS INJ v2",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v2.png",
-        version: "ULTRA iOS",
-        footer: "ULTRA-iOS · SECURE INSTALLATION HUB",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/5caed1f7-d1f/manifest.plist"
+    vietnam:{
+        title:"ULTRA iOS INJ v2",
+        subtitle:"PUBG MOBILE VIETNAM"
     },
-    korea: {
-        title: "ULTRA iOS INJ v3",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v3.png",
-        version: "ULTRA iOS",
-        footer: "ULTRA-iOS · SECURE INSTALLATION HUB",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/5caed1f7-d1f/manifest.plist"
+    korea:{
+        title:"ULTRA iOS INJ v3",
+        subtitle:"PUBG MOBILE KOREA"
     },
-    taiwan: {
-        title: "ULTRA iOS INJ v4",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v4.png",
-        version: "ULTRA iOS",
-        footer: "ULTRA-iOS · SECURE INSTALLATION HUB",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/5caed1f7-d1f/manifest.plist"
+    taiwan:{
+        title:"ULTRA iOS INJ v4",
+        subtitle:"PUBG MOBILE TAIWAN"
     },
-    global: {
-        title: "ULTRA iOS INJ v5",
-        subtitle: "ULTRA-iOS",
-        icon: "ultra-v5.png",
-        version: "ULTRA iOS",
-        footer: "ULTRA-iOS · SECURE INSTALLATION HUB",
-        ota: "itms-services://?action=download-manifest&url=https://cloudsigner.me/downloads/5caed1f7-d1f/manifest.plist"
+    global:{
+        title:"ULTRA iOS INJ v5",
+        subtitle:"PUBG MOBILE GLOBAL"
     }
 };
 
@@ -537,58 +636,37 @@ const selectedRegion =
 const region =
     regions[selectedRegion] || regions.india;
 
-const titleEl =
-    document.getElementById("appTitle");
+document.getElementById("gameTitle").textContent =
+    region.title + " INSTALLATION";
 
-const subtitleEl =
-    document.getElementById("appSubtitle");
-
-const iconEl =
-    document.getElementById("appIcon");
-
-const installBtn =
-    document.getElementById("installBtn");
-
-const versionEl =
-    document.getElementById("appVersion");
-
-const footerEl =
-    document.getElementById("appFooter");
-
-document.title = region.title;
-
-titleEl.textContent = region.title;
-
-subtitleEl.textContent = region.subtitle;
-
-iconEl.src = region.icon;
-
-iconEl.alt = region.title;
-
-versionEl.textContent = region.version;
-
-footerEl.textContent = region.footer;
-
-installBtn.href = region.ota;
+document.title =
+    "ULTRA iOS | " + region.title + " | Work In Progress";
 
 
-/* PARTICLES */
+/* PARTICLE SYSTEM */
 
-const canvas =
-    document.getElementById("particles");
-
-const ctx =
-    canvas.getContext("2d");
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
 
 let particles = [];
 let width = 0;
 let height = 0;
+let animationFrame;
 
 function resizeCanvas(){
 
-    width = canvas.width = window.innerWidth;
+    const dpr = Math.min(window.devicePixelRatio || 1,2);
 
-    height = canvas.height = window.innerHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
+
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
 
 }
 
@@ -596,34 +674,21 @@ function createParticles(){
 
     particles = [];
 
-    const count =
-        Math.min(
-            70,
-            Math.max(
-                28,
-                Math.floor(window.innerWidth / 6)
-            )
-        );
+    const count = Math.min(
+        55,
+        Math.max(25,Math.floor(width/7))
+    );
 
-    for(let i = 0; i < count; i++){
+    for(let i=0;i<count;i++){
 
         particles.push({
 
-            x: Math.random() * width,
-
-            y: Math.random() * height,
-
-            size:
-                Math.random() * 1.7 + .4,
-
-            speed:
-                Math.random() * .35 + .08,
-
-            drift:
-                (Math.random() - .5) * .25,
-
-            alpha:
-                Math.random() * .55 + .1
+            x:Math.random()*width,
+            y:Math.random()*height,
+            size:Math.random()*1.6+.4,
+            speed:Math.random()*.35+.08,
+            drift:(Math.random()-.5)*.25,
+            alpha:Math.random()*.5+.15
 
         });
 
@@ -633,12 +698,7 @@ function createParticles(){
 
 function drawParticles(){
 
-    ctx.clearRect(
-        0,
-        0,
-        width,
-        height
-    );
+    ctx.clearRect(0,0,width,height);
 
     for(const p of particles){
 
@@ -646,18 +706,12 @@ function drawParticles(){
         p.x += p.drift;
 
         if(p.y < -10){
-
-            p.y = height + 10;
-
-            p.x = Math.random() * width;
-
+            p.y = height+10;
+            p.x = Math.random()*width;
         }
 
-        if(p.x < -10)
-            p.x = width + 10;
-
-        if(p.x > width + 10)
-            p.x = -10;
+        if(p.x < -10) p.x = width+10;
+        if(p.x > width+10) p.x = -10;
 
         ctx.beginPath();
 
@@ -666,24 +720,20 @@ function drawParticles(){
             p.y,
             p.size,
             0,
-            Math.PI * 2
+            Math.PI*2
         );
 
         ctx.fillStyle =
             `rgba(190,120,255,${p.alpha})`;
 
-        ctx.shadowBlur = 8;
-
-        ctx.shadowColor =
-            "rgba(170,0,255,.7)";
+        ctx.shadowBlur = 9;
+        ctx.shadowColor = "#a000ff";
 
         ctx.fill();
 
     }
 
-    requestAnimationFrame(
-        drawParticles
-    );
+    animationFrame = requestAnimationFrame(drawParticles);
 
 }
 
@@ -691,13 +741,15 @@ resizeCanvas();
 createParticles();
 drawParticles();
 
-window.addEventListener(
-    "resize",
-    () => {
-        resizeCanvas();
-        createParticles();
-    }
-);
+window.addEventListener("resize",()=>{
+
+    cancelAnimationFrame(animationFrame);
+
+    resizeCanvas();
+    createParticles();
+    drawParticles();
+
+});
 
 </script>
 
